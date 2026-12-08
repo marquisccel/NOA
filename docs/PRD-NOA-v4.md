@@ -387,7 +387,7 @@ Kartu **Langkah berikutnya** menunjuk tindakan yang sesuai status dan data, jadi
 | Grafik | Chart.js (modul garis saja) | Dimuat hanya di halaman grafik |
 | Cetak | CSS print media | Tanpa pustaka PDF |
 | Impor/ekspor | Unggah CSV (standar), unduhan CSV (recording, BTPA, rekap, laporan) | Ditambah ekspor |
-| Pengujian | PHPUnit terhadap PostgreSQL sungguhan | **478 tes** lulus |
+| Pengujian | PHPUnit terhadap PostgreSQL sungguhan | **483 tes** lulus |
 | CI | GitHub Actions | Baru |
 | Penayangan | Vercel (vercel-php) atau Render/Docker | Baru; Vercel belum diuji |
 
@@ -437,7 +437,7 @@ Metrik lapangan PRD v3 (retensi antar-periode, kelengkapan entri, selisih ditemu
 
 | Metrik | Hasil |
 |---|---|
-| Tes otomatis | 478 lulus, terhadap PostgreSQL |
+| Tes otomatis | 483 lulus, terhadap PostgreSQL |
 | Aturan bisnis dengan tes | R1-R14 |
 | Data simulasi | 14 periode, semua 7 status terwakili, RHPP sama dan berbeda |
 | Peran | 2, dengan uji bahwa halaman ABK tidak memuat harga atau kata kontrak |

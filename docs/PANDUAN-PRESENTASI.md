@@ -70,7 +70,7 @@ Untuk mata kuliah Pengembangan Aplikasi Web Lanjut. Bagian 1 adalah pertanyaan y
 ### H. Pengujian
 | Pertanyaan | Jawaban singkat |
 |---|---|
-| Bagaimana pengujiannya? | 478 tes PHPUnit terhadap PostgreSQL sungguhan: unit (rumus), basis data (CHECK, indeks), fitur (alur HTTP), otorisasi, dan tampilan (isi HTML). CI GitHub Actions menjalankannya tiap push. |
+| Bagaimana pengujiannya? | 483 tes PHPUnit terhadap PostgreSQL sungguhan: unit (rumus), basis data (CHECK, indeks), fitur (alur HTTP), otorisasi, dan tampilan (isi HTML). CI GitHub Actions menjalankannya tiap push. |
 | Mengapa tidak SQLite? | Aturan penting ada di PostgreSQL (indeks parsial, CHECK, kolom turunan); SQLite tidak menguji itu. |
 | Apa yang belum diuji? | Uji peramban otomatis, uji beban, dan penayangan Vercel. |
 | Contoh tes yang bermakna? | ABK tidak memuat kata "kontrak" atau harga di halamannya; entri ganda ditolak; periode terkunci memberi 403; contoh PRD menghasilkan FCR 1,652 dan IP 339,2. |
@@ -142,7 +142,7 @@ Urutan di dalamnya, sebutkan satu per satu:
 1. Jalankan `php artisan serve`, masuk sebagai peternak, isi satu catatan harian sambil membuka tab Network atau mengikuti kode: route -> controller -> policy -> request -> model -> redirect.
 2. Coba tembus aturannya sendiri: buka `/performa` sebagai ABK (403), ubah baris yang sudah diparaf (ditolak), isi hari yang sama dua kali (diarahkan ke entri yang ada).
 3. Latih tur 7 perhentian dengan pengatur waktu; targetnya di bawah 5 menit.
-4. Hafalkan tiga angka: **478 tes**, **7 status**, **FCR 1,652 / IP 339,2** pada contoh 3.000 ekor.
+4. Hafalkan tiga angka: **483 tes**, **7 status**, **FCR 1,652 / IP 339,2** pada contoh 3.000 ekor.
 5. Siapkan jawaban jujur untuk tiga kelemahan di bagian K.
 6. Jalankan `php artisan test --filter=PerformanceCalculatorTest` di depan penguji bila diminta bukti.
 

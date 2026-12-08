@@ -1,6 +1,6 @@
 # Pengujian
 
-**478 tes otomatis** (PHPUnit) dijalankan terhadap PostgreSQL sungguhan (bukan SQLite), jadi batasan `CHECK`, indeks unik parsial, dan kolom turunan ikut teruji.
+**483 tes otomatis** (PHPUnit) dijalankan terhadap PostgreSQL sungguhan (bukan SQLite), jadi batasan `CHECK`, indeks unik parsial, dan kolom turunan ikut teruji.
 
 ```bash
 php artisan test              # seluruh tes
@@ -26,6 +26,7 @@ Pipeline **GitHub Actions** (`.github/workflows/tests.yml`) menjalankan migrasi,
 |---|---|---|
 | `SapuBersihTest` | 5 | Menelusuri semua rute sebagai peternak, ABK, peternak lain, dan tamu; kiriman kosong tidak pernah 5xx; tidak ada kebocoran data |
 | `KeamananProduksiTest` | 12 | Header keamanan, batas laju, kunci akun demo, injeksi CSV, tautan basi 404, indeks unik jadi pesan ramah |
+| `PeriksaProduksiTest` | 5 | Perintah `noa:periksa`: konfigurasi baik lulus; sesi cookie, debug hidup, dan tabel sesi hilang digagalkan; cache array dan surel log hanya peringatan |
 | `SkalabilitasTest` | 1 | Jumlah query Performa, Dashboard, dan Kandang tetap untuk akun besar (tanpa N+1) |
 | `KandangLinkGmapsTest` | 9 | Link Google Maps: validasi domain, penyelesaian link pendek, batas lompatan |
 | `UiFase2Test` | 41 | Dashboard, kandang, ABK per periode, pengaturan |

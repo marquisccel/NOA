@@ -40,7 +40,10 @@ class FaseAPenayanganDemoTest extends TestCase
         $this->assertSame('public', $v['outputDirectory']);
         $this->assertSame('/api/index.php', $v['rewrites'][0]['destination']);
         $this->assertSame('/tmp/storage', $v['env']['LARAVEL_STORAGE_PATH']);
-        $this->assertSame('cookie', $v['env']['SESSION_DRIVER']);
+        // Sesi cookie dibatasi 4 KB dan merusak wizard periode baru; cache array tidak menahan batas laju di serverless.
+        $this->assertSame('database', $v['env']['SESSION_DRIVER']);
+        $this->assertSame('database', $v['env']['CACHE_STORE']);
+        $this->assertSame('true', $v['env']['SESSION_SECURE_COOKIE']);
         $this->assertSame('true', $v['env']['NOA_DEMO']);
         $this->assertSame('false', $v['env']['NOA_UNGGAH']);
 

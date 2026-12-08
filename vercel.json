@@ -9,7 +9,10 @@
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index.php" }
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.php"
+    }
   ],
   "env": {
     "APP_ENV": "production",
@@ -22,11 +25,32 @@
     "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
     "LARAVEL_STORAGE_PATH": "/tmp/storage",
     "LOG_CHANNEL": "stderr",
-    "SESSION_DRIVER": "cookie",
-    "CACHE_STORE": "array",
+    "SESSION_DRIVER": "database",
+    "CACHE_STORE": "database",
     "QUEUE_CONNECTION": "sync",
     "FILESYSTEM_DISK": "local",
     "NOA_DEMO": "true",
-    "NOA_UNGGAH": "false"
-  }
+    "NOA_UNGGAH": "false",
+    "SESSION_SECURE_COOKIE": "true"
+  },
+  "headers": [
+    {
+      "source": "/build/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
 }

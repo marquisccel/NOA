@@ -12,7 +12,7 @@ Masalah yang dijawab: peternak plasma tidak punya catatan sendiri yang rapi, seh
 
 | Hal | Nilai | Sumber |
 |---|---|---|
-| Tes otomatis | 478 lulus (PHPUnit, PostgreSQL sungguhan) | `php artisan test`, PR #1 |
+| Tes otomatis | 483 lulus (PHPUnit, PostgreSQL sungguhan) | `php artisan test`, PR #1 |
 | Berkas tes | 22 berkas fitur (+ tes autentikasi) dan 1 berkas unit | `tests/` |
 | Rute | 113 | `php artisan route:list` |
 | Migrasi | 19 | `database/migrations` |
@@ -29,7 +29,7 @@ Masalah yang dijawab: peternak plasma tidak punya catatan sendiri yang rapi, seh
 | Commit | 80 (77 Ega Yurcel Satriaji, 3 nandzakyy) | `git log` |
 | Masa pengembangan | 10-23 November 2026 | `git log` |
 
-Catatan: jumlah tes lama di dokumen lain tertulis 451; yang benar sekarang 478.
+Catatan: jumlah tes lama di dokumen lain tertulis 451; yang benar sekarang 483.
 
 ## 3. Saran struktur laporan dan bahan tiap bab
 
@@ -74,7 +74,7 @@ Tangkapan layar: `docs/img/` (lihat peringatan di bagian 7, beberapa sudah usang
 
 ### Bab 5, Pengujian
 - Strategi lima lapis (unit rumus, basis data, alur fitur, otorisasi, tampilan): `docs/PENGUJIAN.md`.
-- Hasil: 478 tes lulus; tes dijalankan terhadap PostgreSQL asli sehingga CHECK dan indeks ikut diuji.
+- Hasil: 483 tes lulus; tes dijalankan terhadap PostgreSQL asli sehingga CHECK dan indeks ikut diuji.
 - Contoh uji penting: ABK tidak memuat kata "kontrak" atau harga; entri ganda ditolak di aplikasi dan indeks; periode terkunci memberi 403; selisih jumlah ayam tidak dipaksa seimbang.
 - CI GitHub Actions menjalankan migrasi, build, dan seluruh tes tiap push.
 - Pengujian manual: desktop 1366, tablet 1024, ponsel 375; tema terang dan gelap; pemeriksaan HTML untuk aksesibilitas.
@@ -129,7 +129,7 @@ Tangkapan layar: `docs/img/` (lihat peringatan di bagian 7, beberapa sudah usang
 Tenggat laporan dan demo: Senin 23 November 2026, 23.59.
 
 1. **Naskah demo usang.** `docs/NASKAH-DEMO.md` menit 4:15 menyuruh menggeser kalkulator "Bagaimana kalau?", padahal sekarang disembunyikan. Ganti langkahnya atau tampilkan lagi komponennya (hapus atribut `hidden` di `resources/views/components/simulasi.blade.php`).
-2. **Angka tes tertulis 451** di README, `PENGUJIAN.md`, `PRESENTASI.md`, dan `NASKAH-DEMO.md`; sekarang 478.
+2. **Angka tes tertulis 451** di README, `PENGUJIAN.md`, `PRESENTASI.md`, dan `NASKAH-DEMO.md`; sekarang 483.
 3. **Tangkapan layar lama.** `docs/img/*.jpg` dibuat sebelum perubahan tampilan (dashboard berganti rupa, maskot, grafik batang dihapus). Ambil ulang sebelum dimasukkan ke laporan.
 4. **README bagian "Tim"** masih berisi "isi nama anggota di sini".
 5. **ERD** (`docs/ERD.md`) masih memuat `tipe` kandang dan belum memuat `link_gmaps`.

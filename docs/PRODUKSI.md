@@ -40,6 +40,15 @@ Yang sudah baik sejak awal dan diverifikasi ulang oleh tes penyapu: tiap halaman
 
 Regresinya dijaga `SkalabilitasTest`: jumlah query Performa, Dashboard, dan Kandang untuk akun besar tidak boleh melebihi akun kecil.
 
+### Penayangan Vercel (portofolio)
+
+Pemeriksaan konfigurasi untuk Vercel menemukan dua masalah yang sudah diperbaiki di `vercel.json`:
+
+- **Sesi cookie merusak wizard periode baru.** Tabel standar harian disimpan di sesi dan membuat cookie terenkripsi ±9 KB, di atas batas 4 KB; peramban membuangnya dan pengguna terlempar keluar di langkah 4. Sekarang sesi dan cache di basis data Neon.
+- **Cache array tidak menahan batas laju.** Di serverless setiap permintaan memulai dari nol, jadi batas percobaan login dan demo tidak bekerja. Sekarang cache di basis data.
+
+Perintah `php artisan noa:periksa --produksi` memeriksa semua ini (kunci aplikasi, mode produksi, HTTPS, migrasi tertunda, tabel sesi/cache, sesi cookie, cache array, surel, mode demo) dan keluar dengan kode 1 bila ada yang gagal. Langkah penayangan ulang ada di [DEPLOY.md](DEPLOY.md).
+
 ## 2. Batas yang masih ada (jujur)
 
 | Hal | Dampak | Yang diperlukan |
