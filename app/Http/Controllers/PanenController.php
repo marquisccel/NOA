@@ -18,8 +18,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class PanenController extends Controller
 {
     /** Foto BTPA disimpan di disk privat (bukan direktori publik) dengan nama acak. */
-    private const DISK = 'local';
-
     private const FOLDER = 'btpa';
 
     public function __construct(private RingkasanPerforma $performa) {}
@@ -90,7 +88,7 @@ class PanenController extends Controller
         $data['umur_hari'] = $request->umurHari($siklus);
 
         if (config('noa.unggah') && $request->hasFile('foto_btpa')) {
-            $data['foto_btpa'] = $request->file('foto_btpa')->store(self::FOLDER, self::DISK);
+            $data['foto_btpa'] = $request->file('foto_btpa')->store(self::FOLDER, config('noa.disk_unggah'));
         }
 
         $panen = $siklus->panen()->create($data);
@@ -141,7 +139,7 @@ class PanenController extends Controller
 
         $fotoLama = $panen->foto_btpa;
         if (config('noa.unggah') && $request->hasFile('foto_btpa')) {
-            $data['foto_btpa'] = $request->file('foto_btpa')->store(self::FOLDER, self::DISK);
+            $data['foto_btpa'] = $request->file('foto_btpa')->store(self::FOLDER, config('noa.disk_unggah'));
         } elseif ($request->boolean('hapus_foto')) {
             $data['foto_btpa'] = null;
         }
@@ -149,7 +147,7 @@ class PanenController extends Controller
         $panen->update($data);
 
         if ($fotoLama && $fotoLama !== $panen->foto_btpa) {
-            Storage::disk(self::DISK)->delete($fotoLama);
+            Storage::disk(config('noa.disk_unggah'))->delete($fotoLama);
         }
 
         return $this->setelahSimpan($siklus, "Panen hari ke-{$panen->umur_hari} diperbarui.");
@@ -172,9 +170,9 @@ class PanenController extends Controller
     {
         Gate::authorize('view', $panen);
 
-        abort_unless($panen->foto_btpa && Storage::disk(self::DISK)->exists($panen->foto_btpa), 404);
+        abort_unless($panen->foto_btpa && Storage::disk(config('noa.disk_unggah'))->exists($panen->foto_btpa), 404);
 
-        return Storage::disk(self::DISK)->response($panen->foto_btpa, null, [
+        return Storage::disk(config('noa.disk_unggah'))->response($panen->foto_btpa, null, [
             'Cache-Control' => 'private, max-age=0, must-revalidate',
             'X-Content-Type-Options' => 'nosniff',
         ]);

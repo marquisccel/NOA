@@ -14,8 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Di belakang proxy (Vercel, Render) alamat dan skema asli datang lewat header X-Forwarded-*.
-        // Atur TRUSTED_PROXIES (daftar alamat dipisah koma) bila aplikasi dijalankan langsung tanpa proxy tepercaya.
-        $middleware->trustProxies(at: env('TRUSTED_PROXIES', '*') === '*' ? '*' : array_map('trim', explode(',', (string) env('TRUSTED_PROXIES'))));
+        // Daftar proxy tepercaya diatur di AppServiceProvider dari config('noa.proxy_tepercaya') (tetap berlaku saat config di-cache).
+        $middleware->trustProxies(at: '*');
         $middleware->alias([
             'peternak' => \App\Http\Middleware\EnsurePeternak::class,
             'tolak.demo' => \App\Http\Middleware\TolakAkunDemo::class,

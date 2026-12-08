@@ -41,4 +41,26 @@ return [
     */
     'pendaftaran' => (bool) env('NOA_PENDAFTARAN', true),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Disk penyimpanan unggahan
+    |--------------------------------------------------------------------------
+    |
+    | Foto BTPA dan lampiran RHPP disimpan di disk ini (privat, diakses lewat rute terotorisasi). Default `local`
+    | cukup untuk satu server; untuk beberapa server atau wadah tanpa disk bersama, arahkan ke disk objek (mis. `s3`).
+    |
+    */
+    'disk_unggah' => env('NOA_DISK_UNGGAH', 'local'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Proxy tepercaya
+    |--------------------------------------------------------------------------
+    |
+    | `*` mempercayai semua proxy (benar bila seluruh lalu lintas lewat proxy/penyeimbang beban: Vercel, Render, Cloudflare).
+    | Bila aplikasi bisa diakses langsung, isi daftar alamat proxy dipisah koma supaya header X-Forwarded-For tidak bisa dipalsukan.
+    |
+    */
+    'proxy_tepercaya' => env('TRUSTED_PROXIES', '*'),
+
 ];

@@ -9,6 +9,7 @@ use App\Models\SamplingBobot;
 use App\Models\Siklus;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Http\Events\RequestHandled;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
@@ -43,6 +44,9 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(RequestHandled::class, fn () => $this->app->make('siklus.nomor')->exchangeArray([]));
 
         Password::defaults(fn () => Password::min(8)->letters()->numbers());
+
+        $proxy = (string) config('noa.proxy_tepercaya', '*');
+        TrustProxies::at($proxy === '*' ? '*' : array_values(array_filter(array_map('trim', explode(',', $proxy)))));
 
         // Batas laju untuk seluruh halaman setelah masuk: per akun (atau per alamat untuk tamu). Cukup longgar untuk
         // pemakaian normal, tetapi menghentikan skrip yang menyapu atau membanjiri aplikasi.

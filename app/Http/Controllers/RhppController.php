@@ -21,8 +21,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 class RhppController extends Controller
 {
-    private const DISK = 'local';
-
     private const FOLDER = 'rhpp';
 
     public function __construct(private Rekonsiliasi $rekonsiliasi) {}
@@ -87,13 +85,13 @@ class RhppController extends Controller
         $lama = $ada?->lampiran;
 
         if (config('noa.unggah') && $request->hasFile('lampiran')) {
-            $data['lampiran'] = $request->file('lampiran')->store(self::FOLDER, self::DISK);
+            $data['lampiran'] = $request->file('lampiran')->store(self::FOLDER, config('noa.disk_unggah'));
         }
 
         $siklus->rhpp()->updateOrCreate([], $data);
 
         if (isset($data['lampiran']) && $lama && $lama !== $data['lampiran']) {
-            Storage::disk(self::DISK)->delete($lama);
+            Storage::disk(config('noa.disk_unggah'))->delete($lama);
         }
 
         if ($siklus->status === Siklus::STATUS_MENUNGGU_RHPP) {
@@ -132,9 +130,9 @@ class RhppController extends Controller
         Gate::authorize('view', $siklus);
 
         $rhpp = $siklus->rhpp()->first();
-        abort_unless($rhpp?->lampiran && Storage::disk(self::DISK)->exists($rhpp->lampiran), 404);
+        abort_unless($rhpp?->lampiran && Storage::disk(config('noa.disk_unggah'))->exists($rhpp->lampiran), 404);
 
-        return Storage::disk(self::DISK)->response($rhpp->lampiran, null, [
+        return Storage::disk(config('noa.disk_unggah'))->response($rhpp->lampiran, null, [
             'Cache-Control' => 'private, max-age=0, must-revalidate',
             'X-Content-Type-Options' => 'nosniff',
         ]);
