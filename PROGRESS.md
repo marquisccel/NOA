@@ -1,21 +1,21 @@
-# NOA — Progress
+# NOA, Progress
 
-Sumber: *NOA — Product Requirements Document v3* (rilis bertahap M1–M6, ±1 minggu per tahap).
+Sumber: *NOA, Product Requirements Document v3* (rilis bertahap M1-M6, ±1 minggu per tahap).
 Setiap fase dikonfirmasi ruang lingkupnya sebelum dikerjakan. Fase selesai bila fungsinya bisa
 diperagakan dari antarmuka, rumus terkait lulus uji otomatis, dan tidak ada galat di alur utama.
 
 | Fase | PRD | Lingkup | Status |
 |------|-----|---------|--------|
 | 1 | M1 | Fondasi: Laravel 13 + Breeze, PostgreSQL (Docker), skema, model, relasi, seeder siklus contoh, kalkulator performa + uji | Selesai |
-| 2 | M2 | Kandang, siklus, kontrak (F1.1–F1.9, F8.1): CRUD, skema bonus dapat dipilih, unggah standar CSV | Selesai |
+| 2 | M2 | Kandang, siklus, kontrak (F1.1-F1.9, F8.1): CRUD, skema bonus dapat dipilih, unggah standar CSV | Selesai |
 | 3 | M3 | Recording harian (F2.x): entri < 1 menit, angka berjalan, validasi R1/R5 | Selesai |
 | 4 | M4 | Sampling bobot dan OVK (F3.x, F4.x): ABW, ADG, peringatan sampel < 5% | Selesai |
 | 5 | M5 | Panen bertahap dan performa (F5.x): FCR, IP, umur panen berbobot, selisih populasi | Belum |
 | 6 | M6 | Rekonsiliasi RHPP, laporan cetak, otorisasi ABK (F6.x, F7.x, F8.2) | Selesai |
 
-## Antarmuka (UI) — mengikuti `NOA_V.01.pen`
+## Antarmuka (UI), mengikuti `NOA_V.01.pen`
 
-Fase 1–6 di bawah menyelesaikan fungsi dengan tampilan bawaan Breeze. Tahap UI menerapkan desain tim
+Fase 1-6 di bawah menyelesaikan fungsi dengan tampilan bawaan Breeze. Tahap UI menerapkan desain tim
 (117 layar, 14 section) di atas fungsi itu. Berkas desain mentah ada di `design/` (tidak ikut git).
 
 | UI | Lingkup | Status |
@@ -27,7 +27,7 @@ Fase 1–6 di bawah menyelesaikan fungsi dengan tampilan bawaan Breeze. Tahap UI
 | 5 | Panen, RHPP dan rekonsiliasi, laporan dan penutupan, halaman global dan galat | Selesai |
 | 6 | Peran Pengawas (baca-saja) dan akses per siklus | Dibatalkan (peran ditiadakan) |
 
-### UI Fase 1 — Fondasi dan autentikasi (selesai)
+### UI Fase 1, Fondasi dan autentikasi (selesai)
 
 - [x] Token desain (warna terang dan gelap, status, border, radius) sebagai variabel CSS dan nama semantik Tailwind (`bg-surface`, `text-ink`, `bg-brand`, `border-line`, `bg-success-soft`, ...)
 - [x] Font Space Grotesk dan Manrope dihosting sendiri (subset latin, ±47 KB), tanpa layanan font pihak ketiga
@@ -40,7 +40,7 @@ Fase 1–6 di bawah menyelesaikan fungsi dengan tampilan bawaan Breeze. Tahap UI
 - [x] Terjemahan Indonesia untuk validasi, auth, dan passwords (`lang/id`), awalan huruf kapital
 - [x] Lupa kata sandi menjawab sama untuk email terdaftar atau tidak (tidak membocorkan akun)
 - [x] Syarat kata sandi: minimal 8 karakter, memuat huruf dan angka (ditegakkan server; daftar syarat di layar mengikuti)
-- [x] Halaman Fase 1–6 tetap berfungsi di dalam shell baru; palet indigo lama dipetakan ke hijau merek sampai tiap halaman disesuaikan
+- [x] Halaman Fase 1-6 tetap berfungsi di dalam shell baru; palet indigo lama dipetakan ke hijau merek sampai tiap halaman disesuaikan
 - [x] Uji: 35 baru, total 253 lulus; diperiksa di browser desktop 1440, tablet 1024, dan ponsel 390
 
 Penyimpangan dari desain (disengaja, perlu persetujuan):
@@ -51,7 +51,7 @@ Penyimpangan dari desain (disengaja, perlu persetujuan):
 - Tema gelap baru berupa token; belum ada pengalih dan halaman lama belum disesuaikan
 - Syarat "mengandung huruf besar" pada layar atur ulang desain tidak dipakai (audit menyebutnya contoh yang belum dikonfirmasi)
 
-## Fase 1 — Fondasi (selesai)
+## Fase 1, Fondasi (selesai)
 
 - [x] Laravel 13 + Breeze (Blade, Alpine, Tailwind), locale `id`, zona waktu `Asia/Jakarta`
 - [x] PostgreSQL 17 via `docker-compose.yml` (data di `.docker/`, tidak di-commit)
@@ -72,7 +72,7 @@ Penyimpangan dari desain (disengaja, perlu persetujuan):
   (190 sak), dan itu yang dipakai seeder dan uji. Perlu dikonfirmasi ke penulis PRD.
 - Rumus IP harus berupa pengaturan, bukan konstanta (risiko di PRD); ditunda ke fase 5/6.
 
-## Fase 2 — Kandang, siklus, kontrak (selesai)
+## Fase 2, Kandang, siklus, kontrak (selesai)
 
 - [x] F1.1 CRUD kandang (soft delete; tidak bisa dihapus bila ada siklus berjalan)
 - [x] F1.2 Buka siklus: tanggal masuk, populasi, strain DOC, jenis pakan, PPL, inti, bobot sak
@@ -88,12 +88,12 @@ Penyimpangan dari desain (disengaja, perlu persetujuan):
 
 Catatan: penguncian recording untuk siklus selesai (R12) diterapkan di Fase 3 saat recording dibuat.
 
-## Fase 3 — Recording harian (selesai)
+## Fase 3, Recording harian (selesai)
 
-- [x] F2.1–F2.3 pakan masuk, terpakai, sisa fisik; stok gudang diturunkan dari akumulasi (R5), bukan kolom
-- [x] F2.4–F2.5 ayam mati dan afkir; sebab afkir wajib bila ada afkir
+- [x] F2.1-F2.3 pakan masuk, terpakai, sisa fisik; stok gudang diturunkan dari akumulasi (R5), bukan kolom
+- [x] F2.4-F2.5 ayam mati dan afkir; sebab afkir wajib bila ada afkir
 - [x] F2.6 nilai standar di bawah nilai aktual (pakan kumulatif, bobot, FCR, feed intake)
-- [x] F2.7–F2.8 feed intake kumulatif per ekor, deplesi kumulatif, FCR berjalan; ditampilkan setelah simpan
+- [x] F2.7-F2.8 feed intake kumulatif per ekor, deplesi kumulatif, FCR berjalan; ditampilkan setelah simpan
 - [x] F2.9 suhu pagi/sore dibandingkan rentang target umur (ditulis sebagai kata, bukan hanya warna)
 - [x] F2.10 OVK pagi dan sore terpisah
 - [x] F2.11 / R11 paraf PPL + tanggal; baris diparaf terkunci di kebijakan dan di model
@@ -110,7 +110,7 @@ Keputusan yang perlu dikonfirmasi:
 - FCR berjalan memakai bobot aktual hari itu dan hanya tampil pada hari yang bobotnya dicatat.
 - Akses ABK ke entri harian menunggu Fase 6 (otorisasi ABK); sementara hanya peternak.
 
-## Fase 4 — Sampling bobot dan OVK (selesai)
+## Fase 4, Sampling bobot dan OVK (selesai)
 
 - [x] F3.1 catat sampling: tanggal, jumlah ekor ditimbang, total bobot (kg); ubah dan hapus (soft delete)
 - [x] F3.2 ABW = total bobot / jumlah sampel
@@ -129,9 +129,9 @@ Keputusan yang perlu dikonfirmasi:
 - Sampling dua kali pada hari yang sama diizinkan; ADG antar keduanya kosong.
 - ABW sampling hanya dipinjam untuk FCR berjalan pada hari yang sama, tidak dibawa ke hari lain agar tidak basi.
 
-## Fase 5 — Panen bertahap dan performa (selesai)
+## Fase 5, Panen bertahap dan performa (selesai)
 
-- [x] F5.1–F5.2 tahap panen: tanggal (umur hari dihitung otomatis), jumlah ekor, tonase, harga per kg per tahap, nomor BTPA
+- [x] F5.1-F5.2 tahap panen: tanggal (umur hari dihitung otomatis), jumlah ekor, tonase, harga per kg per tahap, nomor BTPA
 - [x] F5.3 foto BTPA: JPG/PNG/WebP maks 4 MB, disimpan di disk privat dengan nama acak, hanya lewat rute terautentikasi dan terotorisasi
 - [x] F5.4 total ekor dan tonase; ABW panen
 - [x] F5.5 / R9 umur panen rata-rata berbobot jumlah ekor tiap tahap
@@ -151,10 +151,10 @@ Keputusan yang perlu dikonfirmasi:
 - Nomor BTPA dan harga per kg boleh kosong saat simpan, tetapi ditandai di daftar.
 - Foto BTPA lama dihapus dari disk saat diganti atau dikosongkan; saat tahap panen dihapus (soft delete), berkas dipertahankan.
 
-## Fase 6 — Rekonsiliasi RHPP, laporan, akses ABK (selesai)
+## Fase 6, Rekonsiliasi RHPP, laporan, akses ABK (selesai)
 
 - [x] F6.1 input angka RHPP apa adanya (satu per siklus; kolom boleh kosong; hapus = soft delete, simpan ulang memulihkan)
-- [x] F6.2 perbandingan baris demi baris: versi peternak, versi RHPP, selisih (RHPP − peternak); selisih nol tampil sebagai nol
+- [x] F6.2 perbandingan baris demi baris: versi peternak, versi RHPP, selisih (RHPP - peternak); selisih nol tampil sebagai nol
 - [x] Baris: pakan masuk (tagihan), pakan terpakai, retur, total ekor, tonase, ABW, umur panen, deplesi, FCR, IP; pendapatan sebagai baris informatif
 - [x] F6.3 ambang selisih wajar per metrik (bawaan di `config/noa.php`, dapat ditimpa per siklus); baris di atas ambang ditandai dengan kata
 - [x] F6.4 lembar perbandingan cetak A4 (CSS print, tanpa pustaka PDF) dengan kolom tanda tangan peternak dan inti
@@ -170,7 +170,7 @@ F8.3 (pengawas inti baca-saja) berstatus C di PRD dan tidak dikerjakan.
 
 Keputusan yang perlu dikonfirmasi:
 - Angka ambang selisih wajar bawaan adalah perkiraan saya, bukan hasil wawancara. Ganti sesuai kebiasaan inti di lapangan.
-- Tafsir RHPP: `total_pakan_kg` = tagihan sapronak (semua pakan dikirim), terpakai = tagihan − retur. Seeder disesuaikan (9.750 kg, retur 5 sak).
+- Tafsir RHPP: `total_pakan_kg` = tagihan sapronak (semua pakan dikirim), terpakai = tagihan - retur. Seeder disesuaikan (9.750 kg, retur 5 sak).
 - Dampak rupiah bonus FCR, deplesi, dan IP tidak dihitung karena tabel bonus inti tidak ada di model data; hanya ditandai.
 - ABK terikat ke seluruh kandang milik satu peternak (bukan per kandang).
 - Biaya produksi = DOC + pakan tertagih + OVK tercatat; belum termasuk listrik, tenaga kerja, sekam.
@@ -189,7 +189,7 @@ Akun contoh (seeder): `peternak@noa.test` dan `abk@noa.test` (ABK milik peternak
 Peternak membuat akun ABK baru di menu ABK.
 Uji memakai database `noa_test` (buat sekali: `docker exec noa-pgsql psql -U noa -d postgres -c "CREATE DATABASE noa_test OWNER noa;"`).
 
-### UI Fase 2 — Dashboard, Kandang, Akun dan ABK, Pengaturan (selesai)
+### UI Fase 2, Dashboard, Kandang, Akun dan ABK, Pengaturan (selesai)
 
 - [x] Dashboard peternak: empat kartu angka (kandang, kandang aktif, siklus berjalan, populasi aktif), siklus aktif, aktivitas terbaru lintas recording, sampling, OVK, panen; keadaan kosong dan tanpa siklus; sapaan menurut jam
 - [x] Dashboard ABK: hanya siklus yang ditugaskan, tanpa data komersial (R13)
@@ -207,7 +207,7 @@ Perubahan perilaku yang perlu dikonfirmasi:
 - Tipe kandang lama yang tidak dikenal dikosongkan oleh migrasi dan harus dipilih ulang saat kandang diubah
 - Label status siklus di antarmuka: berjalan = "Berjalan", selesai = "Ditutup", dihentikan = "Dihentikan" (7 status desain menunggu UI Fase 3)
 
-### UI Fase 3 — Siklus: wizard, ringkasan, tab, status 7 tahap (selesai)
+### UI Fase 3, Siklus: wizard, ringkasan, tab, status 7 tahap (selesai)
 
 - [x] Status siklus 7 tahap: Berjalan, Panen selesai, Menunggu RHPP, Rekonsiliasi, Ditutup, Ditutup tanpa RHPP, Dihentikan (badge per status). Empat pertama dianggap terbuka dan menahan kandang (satu siklus terbuka per kandang, dijaga indeks unik parsial); tiga terakhir mengunci data (R12)
 - [x] Wizard "Buka Siklus Baru" 5 langkah (Identitas & DOC, Kontrak, Skema bonus, Standar harian, Konfirmasi): draf di sesi per kandang, tidak bisa melompati langkah, validasi sesuai pesan desain (kapasitas kandang, bobot sak > 0, nilai bonus wajib bila aktif), layar sukses dan layar gagal bila kandang masih punya siklus terbuka
@@ -223,7 +223,7 @@ Perubahan perilaku yang perlu dikonfirmasi:
 - Ambang dan dampak rupiah di rekonsiliasi (Fase 6) bertentangan dengan desain ("Berbeda" saja); akan dibuang di UI Fase 5
 - Ukuran teks formulir 16 px (desain 14 px) mengikuti PRD
 
-### UI Fase 4 — Recording, Sampling, OVK (selesai)
+### UI Fase 4, Recording, Sampling, OVK (selesai)
 
 - [x] Riwayat Recording: kolom desain (Pakan std/akt., Ayam mati/afkir, Depl. std/akt., Stok pakan dengan tanda pakan masuk, Paraf PPL, Aksi), baris subtotal mingguan, baris "Hari ini" dan "Belum diisi", peringatan hari terlewat, keadaan kosong, tampilan siklus ditutup (semua terkunci)
 - [x] Standar pakan per hari diturunkan dari selisih standar kumulatif; deplesi standar dari `deplesi_std_persen`; angka di atas standar diberi warna dan teks pembaca layar
@@ -241,18 +241,18 @@ Perubahan perilaku yang perlu dikonfirmasi:
 - Penanda OVK di recording kini kotak centang Pagi/Sore (desain); data teks lama tetap tersimpan dan tampil tercentang
 - Dosis OVK wajib diisi (desain); biaya kosong tetap dianggap nol
 - "Unduh CSV" di riwayat recording ada di desain tetapi belum dibuat (belum ada di PRD fase mana pun)
-- ADG sampling pertama dari bobot DOC (desain) belum ada: bobot DOC tidak disimpan, sampling pertama tampil "–"
+- ADG sampling pertama dari bobot DOC (desain) belum ada: bobot DOC tidak disimpan, sampling pertama tampil "-"
 - Layar ABK khusus (E-09) memakai form yang sama; ABK tidak melihat tab komersial dan tidak melihat biaya
 
-### UI Fase 5 — Panen, RHPP, Laporan, Penutupan, Halaman galat (selesai)
+### UI Fase 5, Panen, RHPP, Laporan, Penutupan, Halaman galat (selesai)
 
 - [x] Panen & BTPA: daftar tahap (KPI, tabel dengan ABW per tahap, baris total, foto BTPA), tambah dan ubah tahap dengan pratinjau langsung (umur, ABW tahap, total, sisa ayam hidup tercatat), nomor BTPA wajib, foto maks. 5 MB, keadaan kosong, halaman Ringkasan panen (KPI + cara hitung) dan rincian Selisih populasi (tidak diseimbangkan otomatis)
-- [x] Alur status: "Tandai panen selesai" (dialog konfirmasi, menyebut selisih populasi) → Menunggu RHPP → input RHPP → Rekonsiliasi → Tutup siklus (Ditutup); jalan keluar "Tutup tanpa RHPP" (alasan wajib) dan "Hentikan siklus dini" (alasan, keterangan, tanggal; angka ditandai tidak sebanding); semua hanya peternak pemilik, data terkunci setelah ditutup
+- [x] Alur status: "Tandai panen selesai" (dialog konfirmasi, menyebut selisih populasi) -> Menunggu RHPP -> input RHPP -> Rekonsiliasi -> Tutup siklus (Ditutup); jalan keluar "Tutup tanpa RHPP" (alasan wajib) dan "Hentikan siklus dini" (alasan, keterangan, tanggal; angka ditandai tidak sebanding); semua hanya peternak pemilik, data terkunci setelah ditutup
 - [x] Input RHPP satu halaman (dokumen, populasi dan produksi, biaya dan hasil) dengan 16 isian wajib dan ringkasan isian kosong, lampiran foto/PDF privat; menyimpan RHPP memindahkan status ke Rekonsiliasi
 - [x] Rekonsiliasi memakai 17 baris desain (15 dibandingkan + Bonus dan Hasil bersih tidak dibandingkan), penanda Sama/Berbeda/Tidak dibandingkan, keterangan selisih per baris (dicetak di lembar perbandingan), panel "siap ditutup", lembar cetak A4 dengan tiga tanda tangan
 - [x] Ambang selisih wajar dan dampak rupiah dibuang (sesuai desain): "Berbeda" hanya berarti angka tidak sama; konfigurasi dan rute ambang dihapus
 - [x] Laporan siklus (KPI, biaya produksi per komponen dan porsi, biaya per kg dan per ekor, produksi, grafik), Unduh CSV, lembar cetak A4 satu halaman; Unduh CSV di riwayat recording
-- [x] Laporan global (sidebar "Laporan"): perbandingan antar-siklus lintas kandang dengan filter kandang, status, tahun, dan dua grafik IP dan FCR; siklus berjalan tampil "–"
+- [x] Laporan global (sidebar "Laporan"): perbandingan antar-siklus lintas kandang dengan filter kandang, status, tahun, dan dua grafik IP dan FCR; siklus berjalan tampil "-"
 - [x] Halaman galat 404, 419 (Sesi habis), 500, 503 berdiri sendiri (tanpa sesi atau basis data) dengan desain tim
 - [x] Migrasi: `siklus.alasan_penutupan`, `siklus.keterangan_penutupan`; tabel `rhpp` menambah nomor, lampiran, populasi DOC, deplesi ekor, pakan terpakai, biaya DOC/pakan/OVK, bonus, hasil bersih, catatan
 - [x] Uji: 25 baru dan tes lama direvisi, total 377 lulus; halaman utama dicek di browser
@@ -260,13 +260,13 @@ Perubahan perilaku yang perlu dikonfirmasi:
 Perubahan perilaku yang perlu dikonfirmasi:
 - Biaya pakan di laporan dan rekonsiliasi = seluruh pakan masuk × harga per sak (tagihan sapronak, sesuai desain); sebelumnya pakan bersih (masuk dikurangi sisa)
 - Pendapatan = tonase × harga kontrak ayam (harga per tahap, bila diisi, tetap didahulukan); kolom harga per kg dihapus dari form panen
-- "Pakan retur" versi peternak = pakan masuk − pakan terpakai bersih (sisa di gudang ditambah retur yang dicatat)
+- "Pakan retur" versi peternak = pakan masuk - pakan terpakai bersih (sisa di gudang ditambah retur yang dicatat)
 - Siklus yang ditandai panen selesai langsung berstatus Menunggu RHPP (status Panen selesai ada di basis data tetapi tidak dipakai alur desain)
 - Rute lama "Akhiri siklus" (selesai/dihentikan dalam satu langkah) dihapus; tautan "Bandingkan siklus" di Kandang mengarah ke laporan global dengan filter kandang
 - Menghapus RHPP tidak tersedia lagi (desain hanya "Ubah RHPP")
 - Pengawas Inti dan akses per siklus (Fase 6) belum ada; halaman Pengaturan dan Pengguna tidak berubah
 
-### UI Fase 6 — Pengawas Inti (dibatalkan)
+### UI Fase 6, Pengawas Inti (dibatalkan)
 
 Fase ini sempat dikerjakan (commit 1e6342a) lalu **ditiadakan** atas keputusan produk: NOA adalah alat rekap plasma untuk menghasilkan angka pembanding RHPP inti, jadi inti (dan wakilnya) bukan pengguna. Memberi inti akses lihat justru melemahkan netralitas catatan plasma.
 
@@ -283,7 +283,7 @@ Masukan dari uji coba: istilah sulit dipahami orang awam, beberapa alur membingu
 - [x] Topbar hanya memuat judul halaman (tanpa remah roti "Beranda / ..."); gambar profil/inisial di samping nama pengguna dihapus (topbar desktop, topbar ponsel, dan drawer)
 - [x] "Aktivitas terbaru" pindah dari Dashboard menjadi menu sendiri **Aktivitas** (dikelompokkan per tanggal, tiap baris menaut ke halamannya, filter kandang dan jenis catatan, halaman per 25)
 - [x] Bahasa awam: tanda tanya "?" di samping istilah teknis (Deplesi, FCR, IP, ABW, Stok pakan, Selisih jumlah ayam, ...) berisi arti dan cara membaca; halaman **Bantuan** (menu baru) memuat alur satu siklus dalam 7 langkah dan 19 istilah; kamus ada di `config/istilah.php`
-- [x] Penggantian kata: "Populasi kini" → "Ayam hidup kini", "Populasi awal" → "Jumlah ayam awal", "Selisih populasi" → "Selisih jumlah ayam", "Feed intake" → "Pakan per ekor", "re-chick-in" → "ayam masuk berikutnya"; kode aturan internal (R10, R11) dibuang dari teks
+- [x] Penggantian kata: "Populasi kini" -> "Ayam hidup kini", "Populasi awal" -> "Jumlah ayam awal", "Selisih populasi" -> "Selisih jumlah ayam", "Feed intake" -> "Pakan per ekor", "re-chick-in" -> "ayam masuk berikutnya"; kode aturan internal (R10, R11) dibuang dari teks
 - [x] Alur: kartu **"Langkah berikutnya"** di Ringkasan Siklus menunjuk satu tindakan sesuai status dan data (isi catatan hari ini, timbang sampel/catat obat, panen, input RHPP, cocokkan, tutup, laporan/siklus baru); langkah target harian di wizard ditulis ulang dan "Lewati" menjadi tombol utama bila belum ada berkas
 - [x] Uji: 12 baru, total 387 lulus
 
@@ -320,7 +320,7 @@ Konteks: proyek mata kuliah Pengembangan Aplikasi Web Lanjut, dinilai lewat demo
 - [x] **Fase 0 (penayangan):** `vercel.json` + `api/index.php` (runtime komunitas `vercel-php`, belum diuji di Vercel), cadangan Docker + `render.yaml`, `noa:siapkan-demo`, bendera `NOA_DEMO` dan `NOA_UNGGAH`, proksi tepercaya dan HTTPS paksa di produksi
 - [x] **Fase A (siap didemokan):** tombol "Coba demo" di login (Plasma/ABK satu klik), banner mode demo + tombol kembalikan data, tur panduan, "Mulai di sini", "Perlu perhatian", toast, bilah kemajuan, tombol sibuk
 - [x] **Fase B (visual):** kurva harian (bobot vs target, deplesi), tren IP/FCR, sparkline di kartu, bandingkan dua siklus, mode gelap lengkap dengan toggle
-- [x] **Fase C (logika mudah dipahami):** panel "Kenapa angkanya begini?", kalkulator "Bagaimana kalau?", Samakan dengan kemarin, tombol +/−, isi banyak hari sekaligus
+- [x] **Fase C (logika mudah dipahami):** panel "Kenapa angkanya begini?", kalkulator "Bagaimana kalau?", Samakan dengan kemarin, tombol +/-, isi banyak hari sekaligus
 - [x] **Fase D (dokumentasi):** README baru dengan tangkapan layar, `docs/` (ERD, alur siklus, aturan bisnis, pengujian, keputusan desain, deploy, naskah demo, kerangka presentasi), CI GitHub Actions
 - [x] Uji: total 442 lulus (kenaikan 35 sejak Performa)
 
@@ -330,8 +330,8 @@ Catatan: penayangan di Vercel belum diuji (butuh akun Vercel dan Neon); langkah 
 
 - [x] Mode gelap: tabel `.tabel` memakai token (tanpa warna terang tertanam), kotak centang dan isian otomatis peramban ikut tema, halaman lama (siklus/acuan, standar, indeks) dipindah ke token; panel merek login tidak menyilaukan di mode gelap (`darkMode` Tailwind berbasis `[data-theme=dark]`)
 - [x] Logo tanpa kartu; wordmark NOA berwarna emas (topeng CSS dari WebP transparan, ikut tema)
-- [x] Istilah awam: Siklus → **Periode** di seluruh tampilan, pesan, laporan, CSV, glosarium dan dokumen; open/closed house → **Kandang terbuka/tertutup** dengan penjelasan satu kalimat; filter waktu di Performa memakai "Rentang waktu"/"Semua waktu"
-- [x] Menu: Dashboard → Kandang → Aktivitas; avatar ABK dihapus; kartu demo di login: judul + dua tombol ("Masuk sebagai peternak", "Masuk sebagai ABK"); "Perlu perhatian" jadi daftar tenang
+- [x] Istilah awam: Siklus -> **Periode** di seluruh tampilan, pesan, laporan, CSV, glosarium dan dokumen; open/closed house -> **Kandang terbuka/tertutup** dengan penjelasan satu kalimat; filter waktu di Performa memakai "Rentang waktu"/"Semua waktu"
+- [x] Menu: Dashboard -> Kandang -> Aktivitas; avatar ABK dihapus; kartu demo di login: judul + dua tombol ("Masuk sebagai peternak", "Masuk sebagai ABK"); "Perlu perhatian" jadi daftar tenang
 
 ### Perombakan halaman masuk (18 Nov 2026)
 
@@ -343,3 +343,18 @@ Catatan: penayangan di Vercel belum diuji (butuh akun Vercel dan Neon); langkah 
 - [x] Maskot ayam 3D (three.js, `resources/js/ayam3d.js`) di halaman masuk, logo baru dari gambar ayam hijau (WebP transparan, ikut tema), tombol tema sejajar tepi kanan kartu
 - [x] Halaman masuk versi 3: panel gambar kiri (ayam 3D berbulu, mata mengikuti kursor, kartu statistik) + kartu kaca kanan + latar aurora; aset adegan SVG, gandum, dan ayam bulat dibuang
 - [x] Ayam login diganti pseudo-3D berlapis dari gambar render (skrip pemecah lapisan di luar repo; hasil di `public/images/ayam/`); three.js dan model GLB dibuang
+
+### Audit akhir dan penguatan produksi (8 Desember 2026)
+
+Rincian lengkap, angka ukur, dan daftar periksa go-live ada di [docs/PRODUKSI.md](docs/PRODUKSI.md).
+
+- [x] Dependensi: 21 advisory (Laravel 13.40 dan Symfony) dan 1 pada `ws` ditutup; `composer audit` dan `npm audit` bersih
+- [x] Keamanan: header + CSP, `no-store` setelah masuk, batas laju (pendaftaran, sandi, demo, seluruh halaman setelah masuk), akun demo terkunci dari perubahan email/sandi/ABK, `NOA_PENDAFTARAN`, cookie sesi aman, `TRUSTED_PROXIES`, penetralan rumus CSV, tautan basi 404, indeks unik jadi pesan ramah
+- [x] Tes penyapu semua rute (peternak, ABK, peternak lain, tamu, kiriman kosong): menemukan 32 respons 500 pada tautan basi; sudah diperbaiki
+- [x] Skala: Performa 1.420 jadi 12 query (320 periode), Dashboard 170 jadi 13 query (40 kandang); filter tanggal panen di SQL; indeks `kandang.user_id`, `siklus(kandang_id, tanggal_masuk)`, `users.peternak_id`, `users.siklus_id`; disk unggahan dapat diatur; `BebanSeeder` untuk mengukur
+- [x] Tampilan: satu `<h1>` per halaman periode, nama tetap untuk tombol tema, tombol +/- memakai ikon
+- [x] Bersih-bersih: karakter garis kotak, tanda hubung panjang/pendek, tanda kutip lengkung, panah, dan simbol dekoratif diganti tanda biasa di kode, tampilan, tes, dan dokumen
+- [x] Docker: pengaturan PHP produksi (opcache, tanpa `expose_php`), header server dikurangi, `HEALTHCHECK`
+- [x] Uji: tes baru `SapuBersihTest`, `KeamananProduksiTest`, `SkalabilitasTest`
+
+Batas yang diketahui (belum dikerjakan): surel sungguhan dan verifikasi email, cadangan otomatis, pemantauan galat, kebijakan privasi, penyimpanan objek untuk foto, otentikasi dua langkah, riwayat perubahan baris.

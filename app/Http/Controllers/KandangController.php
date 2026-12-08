@@ -57,7 +57,7 @@ class KandangController extends Controller
         $kandang = $request->user()->kandang()->create($this->dataKandang($request));
 
         return redirect()->route('kandang.index')
-            ->with('status', "Kandang “{$kandang->nama_farm}” berhasil ditambahkan. Buka periode baru dari halaman detail kandang.");
+            ->with('status', "Kandang '{$kandang->nama_farm}' berhasil ditambahkan. Buka periode baru dari halaman detail kandang.");
     }
 
     public function show(Kandang $kandang): View

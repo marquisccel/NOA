@@ -54,7 +54,7 @@
                             <div>
                                 <x-input-label for="kandang_id" value="Kandang" />
                                 <select id="kandang_id" name="kandang_id" x-model="kandang" @change="pilihKandang()" class="{{ $selectKelas }}">
-                                    <option value="">— Belum ditugaskan</option>
+                                    <option value="">Belum ditugaskan</option>
                                     <template x-for="p in pilihan" :key="p.id"><option :value="p.id" x-text="p.nama" :selected="p.id === Number(kandang)"></option></template>
                                 </select>
                             </div>

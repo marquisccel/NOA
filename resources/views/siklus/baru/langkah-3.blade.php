@@ -26,7 +26,7 @@
                     <x-field :name="'nilai_bonus_'.$k" :label="'Nilai bonus '.str_replace('_', ' ', $k).' (Rp / kg) *'" type="number" min="0" step="0.01" inputmode="decimal"
                              :value="$d['nilai_bonus_'.$k] ?? null" hint="Nilai per kg sesuai kontrak" />
                 </div>
-                <p :class="aktif ? 'hidden' : ''" class="text-xs text-ink-muted">Nonaktif — tidak dipakai di kontrak ini</p>
+                <p :class="aktif ? 'hidden' : ''" class="text-xs text-ink-muted">Nonaktif, tidak dipakai di kontrak ini</p>
             </div>
         @endforeach
 

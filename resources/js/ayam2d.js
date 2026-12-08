@@ -30,7 +30,7 @@ export function mulaiAyam2d(wadah, { gerakMinimal = false } = {}) {
     new ResizeObserver(ukur).observe(wadah);
     ukur();
 
-    // ---------- masukan ----------
+    // Masukan
     const ptr = { x: 0, y: 0, ada: false, terakhir: -99 };
     const fokus = { mode: 'bebas' };
 
@@ -58,7 +58,7 @@ export function mulaiAyam2d(wadah, { gerakMinimal = false } = {}) {
         if (gerakMinimal) gambar();
     });
 
-    // ---------- keadaan animasi ----------
+    // Keadaan animasi
     const kini = {
         x: 0, y: 0,            // arah pandang mata (-1..1)
         vx: 0, vy: 0,          // kecepatan mata (untuk pegas)

@@ -324,7 +324,7 @@ class RecordingHarianTest extends TestCase
         $baris = $this->hitung($this->siklus);
         $this->assertSame('di bawah target', $baris[1]['suhu_pagi']['status']);
         $this->assertSame('sesuai target', $baris[1]['suhu_sore']['status']);
-        $this->assertSame('30–33', $baris[1]['suhu_pagi']['target']);
+        $this->assertSame('30-33', $baris[1]['suhu_pagi']['target']);
     }
 
     public function test_suhu_tanpa_target_umur_tidak_dinilai(): void

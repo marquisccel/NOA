@@ -177,7 +177,7 @@ class UiFase2Test extends TestCase
 
         $this->actingAs($this->peternak)->get(route('kandang.index', ['q' => 'Desa Sukamaju']))->assertSee('Sukamaju');
         $this->actingAs($this->peternak)->get(route('kandang.index', ['q' => 'Wonodadi']))
-            ->assertSee('Tidak ada kandang dengan nama “Wonodadi”')->assertSee('Hapus pencarian');
+            ->assertSee('Tidak ada kandang dengan nama "Wonodadi"', false)->assertSee('Hapus pencarian');
     }
 
     public function test_daftar_kandang_kosong(): void
@@ -210,7 +210,7 @@ class UiFase2Test extends TestCase
     {
         $this->actingAs($this->peternak)->post(route('kandang.store'), ['nama_farm' => 'Kandang 4', 'alamat' => 'Desa X', 'kapasitas' => 4000])
             ->assertRedirect(route('kandang.index'))
-            ->assertSessionHas('status', 'Kandang “Kandang 4” berhasil ditambahkan. Buka periode baru dari halaman detail kandang.');
+            ->assertSessionHas('status', "Kandang 'Kandang 4' berhasil ditambahkan. Buka periode baru dari halaman detail kandang.");
 
         $k = Kandang::firstOrFail();
         $this->assertNull($k->tipe);
@@ -304,7 +304,7 @@ class UiFase2Test extends TestCase
 
         $this->actingAs($this->peternak)->post(route('abk.store'), ['name' => 'Andi', 'email' => 'andi@noa.id', 'password' => 'Rahasia2026', 'siklus_id' => $s->id])
             ->assertRedirect(route('abk.index'))
-            ->assertSessionHas('status', 'Akun ABK “Andi” berhasil dibuat dan ditugaskan ke Kandang 1 · Periode 1.');
+            ->assertSessionHas('status', "Akun ABK 'Andi' berhasil dibuat dan ditugaskan ke Kandang 1 · Periode 1.");
 
         $abk = User::where('email', 'andi@noa.id')->firstOrFail();
         $this->assertSame([User::ROLE_ABK, $this->peternak->id, $s->id, true], [$abk->role, $abk->peternak_id, $abk->siklus_id, $abk->aktif]);
@@ -336,7 +336,7 @@ class UiFase2Test extends TestCase
         $nonaktif->forceFill(['aktif' => false])->save();
 
         $this->actingAs($this->peternak)->get(route('abk.index'))
-            ->assertSee('2 akun ABK · 1 aktif')->assertSee('Kandang 1 · Periode 1')->assertSee('— (belum ditugaskan)')->assertSee('Nonaktif')->assertSee('Aktifkan');
+            ->assertSee('2 akun ABK · 1 aktif')->assertSee('Kandang 1 · Periode 1')->assertSee('Belum ditugaskan')->assertSee('Nonaktif')->assertSee('Aktifkan');
         $this->actingAs($this->peternak)->get(route('abk.index', ['q' => 'agus']))->assertSee('agus@noa.id')->assertDontSee('andi@noa.id');
     }
 

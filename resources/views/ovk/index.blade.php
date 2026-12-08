@@ -42,13 +42,13 @@
                                 <td class="whitespace-nowrap">{{ $o->tanggal->translatedFormat('j M') }}</td>
                                 <td><x-badge :variant="$varian[$o->jenis] ?? 'neutral'">{{ ucfirst($o->jenis) }}</x-badge></td>
                                 <td class="font-semibold">{{ $o->nama_produk }}</td>
-                                <td class="text-ink-secondary">{{ $o->dosis ?: '–' }}</td>
+                                <td class="text-ink-secondary">{{ $o->dosis ?: '-' }}</td>
                                 <td class="whitespace-nowrap text-right font-semibold">{{ $rp($o->biaya) }}</td>
                                 <td>
                                     @if ($tanda)
                                         <span class="inline-flex items-center gap-1.5 text-[13px] text-ink-secondary"><x-icon name="check" class="size-3.5 text-success-text" /> {{ $tanda['waktu'] }} (hr {{ $tanda['hari'] }})</span>
                                     @else
-                                        <span class="text-ink-muted">–</span>
+                                        <span class="text-ink-muted">-</span>
                                     @endif
                                 </td>
                                 @if ($bisaCatat)

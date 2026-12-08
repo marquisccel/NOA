@@ -44,19 +44,19 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <p class="font-semibold">Menunggu RHPP dari {{ $inti }}</p>
-                            <p>RHPP biasanya terbit 3–7 hari setelah panen terakhir.
-                                @if ($siklus->tanggal_panen)Panen terakhir {{ $siklus->tanggal_panen->translatedFormat('j M Y') }} — sudah {{ $hariSejak }} hari.@endif
+                            <p>RHPP biasanya terbit 3-7 hari setelah panen terakhir.
+                                @if ($siklus->tanggal_panen)Panen terakhir {{ $siklus->tanggal_panen->translatedFormat('j M Y') }}, sudah {{ $hariSejak }} hari.@endif
                                 Kolom RHPP kosong sampai Anda menginput angka dari dokumen RHPP. Bila RHPP tidak pernah terbit, periode tetap bisa ditutup tanpa RHPP.</p>
                         </div>
                         <x-button variant="secondary" :href="route('siklus.tutup-tanpa-rhpp', $siklus)">Tutup tanpa RHPP</x-button>
                     </div>
                 </x-alert>
             @elseif ($tanpa)
-                <x-alert variant="info">Periode ditutup tanpa RHPP{{ $siklus->alasan_penutupan ? ' ('.mb_strtolower($siklus->alasan_penutupan).')' : '' }}. Kolom RHPP dan selisih tetap “–”.</x-alert>
+                <x-alert variant="info">Periode ditutup tanpa RHPP{{ $siklus->alasan_penutupan ? ' ('.mb_strtolower($siklus->alasan_penutupan).')' : '' }}. Kolom RHPP dan selisih tetap "-".</x-alert>
             @endif
 
             @if ($rhpp)
-                <x-alert variant="info">Penanda “Berbeda” hanya menunjukkan angka tidak sama — tanpa ambang wajar dan tanpa dampak rupiah bonus (belum ditetapkan).</x-alert>
+                <x-alert variant="info">Penanda "Berbeda" hanya menunjukkan angka tidak sama, tanpa ambang wajar dan tanpa dampak rupiah bonus (belum ditetapkan).</x-alert>
             @endif
 
             <form method="POST" action="{{ route('rhpp.catatan', $siklus) }}" x-data="{ ubah: false }">
@@ -86,7 +86,7 @@
                     <ul class="mt-4 space-y-1.5 text-[13px] text-ink-secondary">
                         <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-success-text" /> RHPP tersimpan ({{ $rhpp->tanggal_terbit->translatedFormat('j M Y') }})</li>
                         <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-success-text" /> Lembar perbandingan dapat dicetak</li>
-                        <li class="flex items-center gap-2"><x-icon name="info" class="size-4 text-info" /> Langkah berikutnya: tutup periode — data akan dikunci</li>
+                        <li class="flex items-center gap-2"><x-icon name="info" class="size-4 text-info" /> Langkah berikutnya: tutup periode, data akan dikunci</li>
                     </ul>
                     <div class="mt-4 flex justify-end"><x-button :href="route('siklus.tutup', $siklus)">Lanjut tutup periode</x-button></div>
                 </section>

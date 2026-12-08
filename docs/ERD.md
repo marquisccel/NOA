@@ -33,7 +33,8 @@ erDiagram
         string nama_farm
         string alamat
         int kapasitas
-        string tipe "open_house | closed_house (CHECK)"
+        string link_gmaps "opsional, hanya domain Google"
+        string tipe "tidak dipakai lagi di tampilan"
     }
     SIKLUS {
         bigint id PK

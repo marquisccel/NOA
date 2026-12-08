@@ -113,7 +113,7 @@ class RekonsiliasiRhppTest extends TestCase
         $this->assertSame('5 sak · 250 kg', $b['pakan_retur']['peternak']);
         $this->assertSame('Rp 21.000.000', $b['biaya_doc']['peternak']);
         $this->assertSame('Rp 83.850.000', $b['biaya_pakan']['peternak']);
-        $this->assertSame('– (tidak dihitung NOA)', $b['bonus']['peternak']);
+        $this->assertSame('- (tidak dihitung NOA)', $b['bonus']['peternak']);
     }
 
     public function test_selisih_adalah_rhpp_dikurangi_peternak_dengan_tanda(): void
@@ -121,11 +121,11 @@ class RekonsiliasiRhppTest extends TestCase
         $this->ubahRhpp(['total_tonase' => 5716, 'deplesi_ekor' => 110, 'biaya_ovk' => 700000, 'pakan_retur_sak' => 0, 'pakan_terpakai_kg' => 9750]);
 
         $b = $this->baris();
-        $this->assertSame('−34 kg', $b['tonase']['selisih']);
+        $this->assertSame('-34 kg', $b['tonase']['selisih']);
         $this->assertSame(Rekonsiliasi::BERBEDA, $b['tonase']['status']);
         $this->assertSame('+14 ekor · +0,47 poin', $b['deplesi']['selisih']);
         $this->assertSame('+Rp 135.000', $b['biaya_ovk']['selisih']);
-        $this->assertSame('−5 sak', $b['pakan_retur']['selisih']);
+        $this->assertSame('-5 sak', $b['pakan_retur']['selisih']);
         $this->assertSame('+250 kg', $b['pakan_terpakai']['selisih']);
     }
 
@@ -134,7 +134,7 @@ class RekonsiliasiRhppTest extends TestCase
         $this->ubahRhpp(['total_tonase' => 5749.5]);
 
         $this->assertSame(Rekonsiliasi::BERBEDA, $this->baris()['tonase']['status']);
-        $this->assertSame('−0,5 kg', $this->baris()['tonase']['selisih']);
+        $this->assertSame('-0,5 kg', $this->baris()['tonase']['selisih']);
     }
 
     public function test_tanpa_dampak_rupiah_dan_tanpa_konfigurasi_ambang(): void
@@ -171,8 +171,8 @@ class RekonsiliasiRhppTest extends TestCase
 
         $this->actingAs($this->peternak)->get(route('rhpp.show', $this->siklus))->assertOk()
             ->assertSee('Rekonsiliasi RHPP')->assertSee($nomor)->assertSee('1 dari 15 baris berbeda')
-            ->assertSeeInOrder(['Baris', 'Catatan peternak', 'RHPP inti', 'Selisih (RHPP − peternak)', 'Penanda', 'Keterangan'])
-            ->assertSee('Berbeda')->assertSee('Sama')->assertSee('Tidak dibandingkan')->assertSee('Penanda “Berbeda” hanya menunjukkan angka tidak sama')
+            ->assertSeeInOrder(['Baris', 'Catatan peternak', 'RHPP inti', 'Selisih (RHPP - peternak)', 'Penanda', 'Keterangan'])
+            ->assertSee('Berbeda')->assertSee('Sama')->assertSee('Tidak dibandingkan')->assertSee('Penanda "Berbeda" hanya menunjukkan angka tidak sama', false)
             ->assertSee('Cetak lembar')->assertSee('+ Tambah catatan');
     }
 
@@ -191,7 +191,7 @@ class RekonsiliasiRhppTest extends TestCase
         $this->siklus->update(['tanggal_panen' => '2026-11-01']);
 
         $this->actingAs($this->peternak)->get(route('rhpp.show', $this->siklus))->assertOk()
-            ->assertSee('Menunggu RHPP dari PT Inti Contoh')->assertSee('3–7 hari')->assertSee('sudah 9 hari')->assertSee('Input RHPP')->assertSee('Tutup tanpa RHPP');
+            ->assertSee('Menunggu RHPP dari PT Inti Contoh')->assertSee('3-7 hari')->assertSee('sudah 9 hari')->assertSee('Input RHPP')->assertSee('Tutup tanpa RHPP');
     }
 
     public function test_simpan_rhpp_mengubah_status_ke_rekonsiliasi_dan_menyimpan_semua_isian(): void
@@ -296,7 +296,7 @@ class RekonsiliasiRhppTest extends TestCase
         $this->ubahRhpp(['total_tonase' => 5700]);
 
         $this->actingAs($this->peternak)->get(route('rhpp.cetak', $this->siklus))->assertOk()
-            ->assertSee('Lembar Perbandingan Catatan Peternak vs RHPP')->assertSee('No. RHPP:')->assertSee('Selisih = RHPP − catatan peternak')
+            ->assertSee('Lembar Perbandingan Catatan Peternak vs RHPP')->assertSee('No. RHPP:')->assertSee('Selisih = RHPP - catatan peternak')
             ->assertSee('Perwakilan inti (PT Inti Contoh)')->assertSee('Halaman 1 dari 1')->assertSee('size: A4', false)->assertSee('window.print()', false)
             ->assertDontSee('Dashboard');
     }

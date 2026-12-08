@@ -13,7 +13,7 @@
         @if ($siklus->isTerbuka() && ! $r['standar_ada'])
             <x-alert variant="info">
                 <span class="flex flex-wrap items-center justify-between gap-2">
-                    <span>Target harian dari inti belum diunggah (boleh menyusul). Tanpa itu, kolom target tampil “–” dan catatan Anda belum dibandingkan dengan target.</span>
+                    <span>Target harian dari inti belum diunggah (boleh menyusul). Tanpa itu, kolom target tampil "-" dan catatan Anda belum dibandingkan dengan target.</span>
                     <a href="{{ route('siklus.standar', $siklus) }}" class="inline-flex min-h-11 items-center font-bold underline">Unggah target harian</a>
                 </span>
             </x-alert>
@@ -39,32 +39,32 @@
         @if ($f && ($tutup || $f['jumlah_tahap'] > 0))
             {{-- Angka final periode (R10: kosong sampai ada panen) --}}
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
-                <x-kpi label="Total ekor panen" :value="$f['jumlah_tahap'] ? F::angka($f['total_ekor'], 0).' ekor' : '–'" :caption="'Dari '.F::angka($siklus->populasi, 0).' ekor DOC'" />
+                <x-kpi label="Total ekor panen" :value="$f['jumlah_tahap'] ? F::angka($f['total_ekor'], 0).' ekor' : '-'" :caption="'Dari '.F::angka($siklus->populasi, 0).' ekor DOC'" />
                 <x-kpi label="Deplesi" istilah="deplesi" :value="F::angka($f['deplesi_persen']).'%'" :caption="F::angka($f['deplesi'], 0).' ekor · daya hidup '.F::angka($f['liveability']).'%'" />
                 <x-kpi label="FCR" istilah="fcr" :value="F::angka($f['fcr'], 3)" :caption="$f['fcr'] !== null ? 'Pakan '.F::angka($f['pakan_bersih_kg'], 0).' kg ÷ tonase' : 'Muncul setelah ada panen'" />
-                <x-kpi label="ABW panen" istilah="abw" :value="$f['abw'] !== null ? F::angka($f['abw'], 2).' kg' : '–'" :caption="$f['jumlah_tahap'] ? 'Tonase '.F::angka($f['total_tonase'], 0).' kg' : null" />
-                <x-kpi label="Umur panen" :value="$f['umur_panen'] !== null ? F::angka($f['umur_panen'], 1).' hari' : '–'" :caption="$f['jumlah_tahap'] ? 'Rata-rata berbobot '.$f['jumlah_tahap'].' tahap' : null" />
+                <x-kpi label="ABW panen" istilah="abw" :value="$f['abw'] !== null ? F::angka($f['abw'], 2).' kg' : '-'" :caption="$f['jumlah_tahap'] ? 'Tonase '.F::angka($f['total_tonase'], 0).' kg' : null" />
+                <x-kpi label="Umur panen" :value="$f['umur_panen'] !== null ? F::angka($f['umur_panen'], 1).' hari' : '-'" :caption="$f['jumlah_tahap'] ? 'Rata-rata berbobot '.$f['jumlah_tahap'].' tahap' : null" />
                 <x-kpi label="IP" istilah="ip" :value="F::angka($f['ip'], 0)" caption="Dihitung dari data final" />
             </div>
             <x-penjelasan-rumus :siklus="$siklus" />
         @else
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
                 <x-kpi label="Ayam hidup kini" istilah="populasi" :value="F::angka($r['populasi_kini'], 0).' ekor'" :caption="$r['ada_recording'] ? 'Dari '.F::angka($siklus->populasi, 0).' ekor DOC' : 'Jumlah ayam awal (DOC)'" />
-                <x-kpi label="Deplesi kumulatif" istilah="deplesi" :value="$r['deplesi_persen'] !== null ? F::angka($r['deplesi_persen']).'%' : '–'">
+                <x-kpi label="Deplesi kumulatif" istilah="deplesi" :value="$r['deplesi_persen'] !== null ? F::angka($r['deplesi_persen']).'%' : '-'">
                     <p class="text-xs {{ $bandingWarna($r['deplesi_banding']) }}">
                         @if ($r['deplesi_persen'] === null) Muncul setelah recording pertama
-                        @elseif ($r['deplesi_std'] === null) Standar –
+                        @elseif ($r['deplesi_std'] === null) Standar -
                         @else Standar {{ F::angka($r['deplesi_std']) }}% · {{ $r['deplesi_banding'] }} @endif
                     </p>
                 </x-kpi>
-                <x-kpi label="FCR berjalan" istilah="fcr" :value="$r['fcr'] ? F::angka($r['fcr']['nilai'], 3) : '–'"
-                       :caption="$r['fcr'] ? 'Per hari ke-'.$r['fcr']['hari'].' · std '.($r['fcr']['std'] !== null ? F::angka($r['fcr']['std'], 3) : '–') : 'Butuh bobot (sampling)'" />
-                <x-kpi label="Pakan per ekor" :value="$r['feed_intake'] !== null ? F::angka($r['feed_intake'], 0).' g/ekor' : '–'"
-                       :caption="$r['feed_intake'] !== null ? 'Standar '.($r['feed_intake_std'] !== null ? F::angka($r['feed_intake_std'], 0).' g/ekor' : '–') : 'Belum ada pakan terpakai'" />
-                <x-kpi label="Stok pakan" istilah="stok" :value="$r['stok_sak'] !== null ? F::angka($r['stok_sak'], 0).' sak' : '–'"
+                <x-kpi label="FCR berjalan" istilah="fcr" :value="$r['fcr'] ? F::angka($r['fcr']['nilai'], 3) : '-'"
+                       :caption="$r['fcr'] ? 'Per hari ke-'.$r['fcr']['hari'].' · std '.($r['fcr']['std'] !== null ? F::angka($r['fcr']['std'], 3) : '-') : 'Butuh bobot (sampling)'" />
+                <x-kpi label="Pakan per ekor" :value="$r['feed_intake'] !== null ? F::angka($r['feed_intake'], 0).' g/ekor' : '-'"
+                       :caption="$r['feed_intake'] !== null ? 'Standar '.($r['feed_intake_std'] !== null ? F::angka($r['feed_intake_std'], 0).' g/ekor' : '-') : 'Belum ada pakan terpakai'" />
+                <x-kpi label="Stok pakan" istilah="stok" :value="$r['stok_sak'] !== null ? F::angka($r['stok_sak'], 0).' sak' : '-'"
                        :caption="$r['stok_sak'] !== null ? 'Masuk '.F::angka($r['pakan_masuk_sak'], 0).' · terpakai '.F::angka($r['pakan_terpakai_sak'], 0).' sak' : 'Catat pakan masuk'" />
-                <x-kpi label="ABW terakhir" istilah="abw" :value="$r['abw'] ? F::angka($r['abw']['gram'], 0).' g' : '–'"
-                       :caption="$r['abw'] ? 'Hari ke-'.$r['abw']['hari'].' · std '.($r['abw']['std'] !== null ? F::angka($r['abw']['std'], 0).' g' : '–') : 'Belum ada sampling'" />
+                <x-kpi label="ABW terakhir" istilah="abw" :value="$r['abw'] ? F::angka($r['abw']['gram'], 0).' g' : '-'"
+                       :caption="$r['abw'] ? 'Hari ke-'.$r['abw']['hari'].' · std '.($r['abw']['std'] !== null ? F::angka($r['abw']['std'], 0).' g' : '-') : 'Belum ada sampling'" />
             </div>
         @endif
 
@@ -104,7 +104,7 @@
                                     <p class="text-sm font-semibold">{{ $p['judul'] }}</p>
                                     <p class="text-xs text-ink-secondary">{{ $p['teks'] }}</p>
                                 </div>
-                                <a href="{{ $p['tautan'] }}" class="inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-bold text-ink-brand hover:underline">{{ $p['label'] }} →</a>
+                                <a href="{{ $p['tautan'] }}" class="inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-bold text-ink-brand hover:underline">{{ $p['label'] }} -></a>
                             </li>
                         @endforeach
                     </ul>
@@ -117,11 +117,11 @@
             <section class="kartu p-5" aria-labelledby="judul-penutupan">
                 <h2 id="judul-penutupan" class="text-sm font-bold">Penutupan periode</h2>
                 <dl class="mt-3 grid gap-4 text-[13px] sm:grid-cols-2 lg:grid-cols-5">
-                    <div><dt class="text-ink-secondary">Panen terakhir</dt><dd class="mt-0.5 font-bold">{{ $t['panen_terakhir']?->translatedFormat('j M Y') ?? '—' }}</dd></div>
-                    <div><dt class="text-ink-secondary">Ditutup</dt><dd class="mt-0.5 font-bold">{{ $t['ditutup_pada']?->translatedFormat('j M Y') ?? '—' }}</dd></div>
+                    <div><dt class="text-ink-secondary">Panen terakhir</dt><dd class="mt-0.5 font-bold">{{ $t['panen_terakhir']?->translatedFormat('j M Y') ?? '-' }}</dd></div>
+                    <div><dt class="text-ink-secondary">Ditutup</dt><dd class="mt-0.5 font-bold">{{ $t['ditutup_pada']?->translatedFormat('j M Y') ?? '-' }}</dd></div>
                     <div><dt class="text-ink-secondary">RHPP</dt><dd class="mt-0.5 font-bold">{{ $t['rhpp_ada'] ? 'Diterima '.$t['rhpp']->translatedFormat('j M Y') : ($t['tanpa_rhpp'] ? 'Tidak diterbitkan' : 'Belum diterima') }}</dd></div>
-                    <div><dt class="text-ink-secondary">Rekonsiliasi</dt><dd class="mt-0.5 font-bold">{{ $t['rekonsiliasi_selesai'] ? 'Selesai' : '—' }}</dd></div>
-                    <div><dt class="text-ink-secondary">Re-chick-in</dt><dd class="mt-0.5 font-bold">{{ $t['rechick']?->translatedFormat('j M Y') ?? '—' }}</dd></div>
+                    <div><dt class="text-ink-secondary">Rekonsiliasi</dt><dd class="mt-0.5 font-bold">{{ $t['rekonsiliasi_selesai'] ? 'Selesai' : '-' }}</dd></div>
+                    <div><dt class="text-ink-secondary">Re-chick-in</dt><dd class="mt-0.5 font-bold">{{ $t['rechick']?->translatedFormat('j M Y') ?? '-' }}</dd></div>
                 </dl>
             </section>
         @endif

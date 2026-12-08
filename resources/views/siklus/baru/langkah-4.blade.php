@@ -6,12 +6,12 @@
     $galat = $s['errors'] ?? [];
     $rows = $s['rows'] ?? [];
     $pratinjau = array_slice($rows, 0, 7);
-    $koma = fn ($n, $d = 0) => $n === null ? '—' : F::angka($n, $d);
+    $koma = fn ($n, $d = 0) => $n === null ? '-' : F::angka($n, $d);
 @endphp
 
 <x-wizard-siklus :kandang="$kandang" :langkah="4" :konteks="$konteks">
     <h2 class="text-lg font-bold">Target harian dari inti <span class="text-sm font-medium text-ink-secondary">(boleh dilewati)</span></h2>
-    <p class="mt-1 text-[13px] text-ink-secondary">Bila inti memberi tabel target bobot, pakan, dan deplesi per hari (berkas CSV/Excel), unggah di sini supaya catatan harian Anda bisa dibandingkan dengan target. Belum punya? Pilih “Lewati” dan unggah nanti kapan saja.</p>
+    <p class="mt-1 text-[13px] text-ink-secondary">Bila inti memberi tabel target bobot, pakan, dan deplesi per hari (berkas CSV/Excel), unggah di sini supaya catatan harian Anda bisa dibandingkan dengan target. Belum punya? Pilih "Lewati" dan unggah nanti kapan saja.</p>
 
     <div class="mt-5 space-y-5">
         <div class="rounded-md border border-dashed border-line-control bg-page p-4">
@@ -37,7 +37,7 @@
                 <p class="flex flex-wrap items-center gap-2 text-[13px]">
                     <x-icon name="file-text" class="size-4 text-ink-brand" /> <strong>{{ $s['nama'] }}</strong>
                     <span class="text-ink-secondary">
-                        @if ($galat) {{ $s['jumlah_baris'] }} baris · {{ count($galat) }} bermasalah @else {{ count($rows) }} baris (hari {{ $rows[0]['hari_ke'] }}–{{ end($rows)['hari_ke'] }}) · terbaca @endif
+                        @if ($galat) {{ $s['jumlah_baris'] }} baris · {{ count($galat) }} bermasalah @else {{ count($rows) }} baris (hari {{ $rows[0]['hari_ke'] }}-{{ end($rows)['hari_ke'] }}) · terbaca @endif
                     </span>
                 </p>
 
@@ -64,7 +64,7 @@
                 @endif
             </section>
         @elseif ($s && $s['dilewati'])
-            <x-alert variant="info">Tabel standar dilewati. Kolom standar tampil “–” sampai tabelnya diunggah dari Pengaturan Periode.</x-alert>
+            <x-alert variant="info">Tabel standar dilewati. Kolom standar tampil "-" sampai tabelnya diunggah dari Pengaturan Periode.</x-alert>
         @endif
 
         <div class="grid gap-3 sm:grid-cols-2">

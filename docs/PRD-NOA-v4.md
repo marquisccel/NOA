@@ -1,6 +1,6 @@
-# NOA — Product Requirements Document
+# NOA: Product Requirements Document
 
-Nitip, Openi, Adil — catatan kandang plasma yang bisa dicocokkan dengan RHPP inti
+Nitip, Openi, Adil: catatan kandang plasma yang bisa dicocokkan dengan RHPP inti
 
 Versi 4.0 · 23 November 2026 · Tim NOA
 
@@ -14,7 +14,7 @@ Versi 4.0 · 23 November 2026 · Tim NOA
 | Teknologi | Laravel 13, PHP 8.3, PostgreSQL 17, Blade, Alpine.js, Tailwind CSS 3, Vite, Chart.js (hanya modul garis), Laravel Breeze |
 | Penayangan | Vercel (runtime PHP komunitas, belum diuji) atau Render/Docker; CI GitHub Actions |
 | Repositori | github.com/marquisccel/NOA (cabang `main`) |
-| Pengembangan | 10–23 November 2026 (±2 minggu; PRD lama merencanakan 6 minggu) |
+| Pengembangan | 10-23 November 2026 (±2 minggu; PRD lama merencanakan 6 minggu) |
 
 ## 1. Tentang dokumen ini
 
@@ -60,7 +60,7 @@ NOA adalah akronim **Nitip, Openi, Adil**: inti menitipkan DOC dan sapronak, pla
 
 ## 4. Pernyataan masalah
 
-Peternak plasma mencatat pakan, kematian, dan bobot di papan tulis atau buku kandang. Catatan itu jarang diolah menjadi FCR atau IP, sehingga saat RHPP keluar 3–7 hari setelah panen terakhir, peternak tidak punya dasar untuk mempertanyakan satu angka pun.
+Peternak plasma mencatat pakan, kematian, dan bobot di papan tulis atau buku kandang. Catatan itu jarang diolah menjadi FCR atau IP, sehingga saat RHPP keluar 3-7 hari setelah panen terakhir, peternak tidak punya dasar untuk mempertanyakan satu angka pun.
 
 Selisihnya bukan hal sepele. Satu studi pada populasi 10.000 ekor menemukan selisih deplesi 1,43 persen, selisih FCR 0,016, dan selisih Indeks Performa 20 poin antara catatan peternak dan angka standar kontrak, semuanya berdampak pada bonus.
 
@@ -81,7 +81,7 @@ Pengguna utama satu: peternak plasma. Satu peran lain bersifat pendukung.
 
 | Peran | Profil | Kebutuhan utama | Kendala |
 |---|---|---|---|
-| Plasma (peternak) | Pemilik kandang 3.000–20.000 ekor, mengelola 5–8 periode setahun | Tahu FCR dan deplesi berjalan sebelum panen; punya dasar saat RHPP keluar | Sibuk mengurus kandang; catatan masih di papan tulis |
+| Plasma (peternak) | Pemilik kandang 3.000-20.000 ekor, mengelola 5-8 periode setahun | Tahu FCR dan deplesi berjalan sebelum panen; punya dasar saat RHPP keluar | Sibuk mengurus kandang; catatan masih di papan tulis |
 | ABK (anak buah kandang) | Pekerja harian yang menimbang pakan dan memungut bangkai | Entri cepat dengan isian sedikit | Tangan kotor, sinyal lemah di kandang |
 
 **Pengawas inti dihapus** (PRD v3 menjadikannya peran ketiga). Alasannya: bila inti dapat melihat catatan, nilai NOA sebagai catatan tandingan hilang, dan inti memang bukan pengguna produk ini. Bila kelak diperlukan, akses tamu per periode dapat ditambahkan tanpa membongkar yang ada.
@@ -139,7 +139,7 @@ Catatan cakupan komoditas: keputusan membatasi ke broiler diambil sadar. Entitas
 
 Prioritas memakai MoSCoW: M wajib, S sebaiknya, C boleh ditunda. Kolom **Status** menunjukkan kondisi sistem saat ini.
 
-### F1 — Kandang, periode, dan standar acuan
+### F1, Kandang, periode, dan standar acuan
 
 | Kode | User story | P | Status |
 |---|---|---|---|
@@ -155,13 +155,13 @@ Prioritas memakai MoSCoW: M wajib, S sebaiknya, C boleh ditunda. Kolom **Status*
 
 Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perbandingan periode lama tetap sahih ketika standar kemitraan berubah.
 
-### F2 — Recording harian
+### F2, Recording harian
 
 | Kode | User story | P | Status |
 |---|---|---|---|
 | F2.1 | Mencatat pakan masuk dari inti (sak) | M | Selesai |
 | F2.2 | Mencatat pakan terpakai dan sisa (sak) | M | Selesai |
-| F2.3 | Stok gudang = masuk − terpakai (dihitung, tidak disimpan) | M | Selesai |
+| F2.3 | Stok gudang = masuk - terpakai (dihitung, tidak disimpan) | M | Selesai |
 | F2.4 | Mencatat ayam mati | M | Selesai |
 | F2.5 | Mencatat ayam afkir dan sebabnya | M | Selesai: sebab wajib bila ada afkir |
 | F2.6 | Menampilkan standar di samping aktual (pakan, bobot, FCR) | M | Selesai; kosong bila standar belum diunggah |
@@ -174,20 +174,20 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | F2.13 | Menolak entri ganda pada hari umur yang sama | M | Selesai (aplikasi dan indeks unik basis data) |
 | F2.14 | Memperingatkan bila pakan terpakai melebihi stok | M | Selesai: informatif, bukan penghalang |
 | F2.15 | Mengisi entri yang terlewat secara mundur | S | Selesai: hari terlewat tampil dengan tautan "Isi sekarang" |
-| F2.16 | **Baru:** "Samakan dengan kemarin", tombol +/−, isi banyak hari sekaligus | S | Selesai |
+| F2.16 | **Baru:** "Samakan dengan kemarin", tombol +/-, isi banyak hari sekaligus | S | Selesai |
 | F2.17 | **Baru:** unduh riwayat recording (CSV) | C | Selesai |
 
-### F3 — Sampling bobot
+### F3, Sampling bobot
 
 | Kode | User story | P | Status |
 |---|---|---|---|
 | F3.1 | Mencatat hasil timbang sampel (jumlah ekor, total bobot) | M | Selesai; sampel tidak boleh melebihi ayam hidup, bobot rata-rata di atas 10 kg ditolak |
 | F3.2 | Menghitung ABW | M | Selesai |
 | F3.3 | Memperingatkan bila sampel kurang dari 5% populasi hidup | M | Selesai: tetap tersimpan, ditandai kurang representatif |
-| F3.4 | Pertambahan bobot harian terhadap sampling sebelumnya | M | Selesai (sampling pertama menampilkan "–") |
+| F3.4 | Pertambahan bobot harian terhadap sampling sebelumnya | M | Selesai (sampling pertama menampilkan "-") |
 | F3.5 | Membandingkan ABW dengan standar | S | Selesai |
 
-### F4 — OVK
+### F4, OVK
 
 | Kode | User story | P | Status |
 |---|---|---|---|
@@ -195,7 +195,7 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | F4.2 | Mencatat biaya OVK | M | Selesai: masuk biaya produksi |
 | F4.3 | Riwayat OVK satu periode dalam satu halaman | M | Selesai |
 
-### F5 — Panen dan BTPA
+### F5, Panen dan BTPA
 
 | Kode | User story | P | Status |
 |---|---|---|---|
@@ -204,10 +204,10 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | F5.3 | Mengunggah foto BTPA | S | Selesai: disimpan di disk privat dengan nama acak, diakses lewat rute terotorisasi; dapat dimatikan |
 | F5.4 | Total ekor dan tonase | M | Selesai |
 | F5.5 | Umur panen rata-rata berbobot | M | Selesai |
-| F5.6 | Memperingatkan bila panen + deplesi ≠ populasi awal | M | Selesai: ditandai ("Selisih jumlah ayam"), tidak dipaksa seimbang |
+| F5.6 | Memperingatkan bila panen + deplesi != populasi awal | M | Selesai: ditandai ("Selisih jumlah ayam"), tidak dipaksa seimbang |
 | F5.7 | **Baru:** unduh daftar BTPA (CSV) | C | Selesai |
 
-### F6 — Rekonsiliasi RHPP
+### F6, Rekonsiliasi RHPP
 
 | Kode | User story | P | Status |
 |---|---|---|---|
@@ -218,7 +218,7 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | F6.5 | Dampak selisih terhadap rupiah bonus | S | **Dibatalkan** (lihat bagian 2, nomor 6) |
 | F6.6 | **Baru:** unduh rekap pembanding (CSV) | C | Selesai |
 
-### F7 — Laporan, performa, dan cetak
+### F7, Laporan, performa, dan cetak
 
 | Kode | User story | P | Status |
 |---|---|---|---|
@@ -227,7 +227,7 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | F7.3 | Membandingkan performa antar-periode | S | Selesai: menu **Performa** dan **Bandingkan dua periode** |
 | F7.4 | Mencetak laporan periode satu halaman | M | Selesai; juga unduh CSV |
 
-### F8 — Autentikasi dan otorisasi
+### F8, Autentikasi dan otorisasi
 
 | Kode | User story | P | Status |
 |---|---|---|---|
@@ -235,7 +235,7 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | F8.2 | Memberi akun ABK hak entri tanpa akses kontrak, biaya, rekonsiliasi | M | Selesai: ABK ditugaskan ke satu periode berjalan; dibuat, dinonaktifkan, dan diatur ulang sandinya oleh peternak |
 | F8.3 | Pengawas inti baca-saja | C | **Dibatalkan** (lihat bagian 5) |
 
-### F9 — Pemahaman dan panduan pengguna (baru)
+### F9, Pemahaman dan panduan pengguna (baru)
 
 | Kode | Kebutuhan | Status |
 |---|---|---|
@@ -244,13 +244,13 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | F9.3 | **Bantuan**: alur satu periode dalam 7 langkah dan daftar istilah; tanda tanya penjelas di samping istilah | Selesai |
 | F9.4 | Kartu **Langkah berikutnya** menurut status periode | Selesai |
 | F9.5 | Panel **Kenapa angkanya begini?**: rumus dengan angka milik pengguna | Selesai |
-| F9.6 | Tur panduan 3–4 langkah, dapat diulang | Selesai |
+| F9.6 | Tur panduan 3-4 langkah, dapat diulang | Selesai |
 | F9.7 | Kalkulator **Bagaimana kalau?** | Dibuat, disembunyikan dari tampilan (keputusan tim) |
 | F9.8 | Mode gelap dengan pengalih; mengikuti pengaturan sistem | Selesai |
 | F9.9 | Notifikasi toast, bilah kemajuan, tombol sibuk, halaman galat 403/404/419/500 | Selesai |
 | F9.10 | Dropdown bertema untuk perangkat berkursor (`<select>` asli tetap sumber nilai) | Selesai |
 
-### F10 — Demo dan penayangan (baru)
+### F10, Demo dan penayangan (baru)
 
 | Kode | Kebutuhan | Status |
 |---|---|---|
@@ -269,11 +269,11 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | R2 | Satu kandang hanya punya **satu periode terbuka** (Berjalan, Panen selesai, Menunggu RHPP, Rekonsiliasi) | Indeks unik parsial + pengendali |
 | R3 | Deplesi = (mati + afkir) ÷ jumlah DOC × 100 | `PerformanceCalculator` |
 | R4 | Pakan dicatat dalam sak, dikonversi ke kg dengan bobot sak milik periode | `PerformanceCalculator` |
-| R5 | Stok gudang = pakan masuk − terpakai; boleh negatif dengan peringatan | Dihitung, tidak disimpan |
+| R5 | Stok gudang = pakan masuk - terpakai; boleh negatif dengan peringatan | Dihitung, tidak disimpan |
 | R7 | Ekor panen + deplesi harus sama dengan populasi awal; selisih ditandai, tidak dipaksa seimbang | `RingkasanPerforma` |
 | R8 | Sampel di bawah 5% populasi hidup ditandai kurang representatif | `PerformanceCalculator` |
 | R9 | Umur panen = Σ(ekor × umur) ÷ Σ ekor | `PerformanceCalculator` |
-| R10 | FCR dan IP tidak dihitung sebelum ada catatan panen (tampil "–") | `RingkasanPerforma` |
+| R10 | FCR dan IP tidak dihitung sebelum ada catatan panen (tampil "-") | `RingkasanPerforma` |
 | R11 | Baris recording yang sudah diparaf PPL tidak dapat disunting | Model + kebijakan |
 | R12 | Periode berstatus **Ditutup, Ditutup tanpa RHPP, atau Dihentikan** terkunci: recording, sampling, OVK, panen, RHPP. *(Diubah: PRD v3 hanya recording pada status selesai.)* | Model + pengendali (403) |
 | R13 | ABK tidak melihat kontrak, biaya, laporan, rekonsiliasi, atau data peternak lain; ABK hanya bekerja pada satu periode yang ditugaskan | Kebijakan + middleware |
@@ -286,16 +286,16 @@ Standar disalin ke tiap periode, bukan dirujuk dari tabel global, supaya perband
 | Ukuran | Rumus |
 |---|---|
 | Deplesi (%) | (ayam mati + afkir) ÷ jumlah DOC × 100 |
-| Daya hidup (%) | 100 − deplesi |
+| Daya hidup (%) | 100 - deplesi |
 | ABW panen (kg) | total tonase ÷ total ekor panen |
-| FCR | pakan terpakai bersih (kg) ÷ total tonase (kg); pakan bersih = sak × bobot sak − retur |
+| FCR | pakan terpakai bersih (kg) ÷ total tonase (kg); pakan bersih = sak × bobot sak - retur |
 | Umur panen berbobot | Σ(ekor × umur) ÷ Σ ekor |
 | IP | (daya hidup % × ABW kg) ÷ (FCR × umur panen) × 100; rumus tersimpan per periode (`rumus_ip`), saat ini satu rumus standar |
 | Biaya per kg | (biaya DOC + biaya pakan tertagih + biaya OVK) ÷ total tonase |
 | Biaya pakan | seluruh pakan masuk × harga per sak (tagihan sapronak) |
 | Pendapatan | tonase × harga kontrak ayam (harga per tahap didahulukan bila diisi) |
 | FCR gabungan (Performa) | Σ pakan ÷ Σ tonase semua periode (bukan rata-rata FCR) |
-| Selisih rekonsiliasi | angka RHPP − angka peternak; "Sama" bila sama pada ketelitian tampilan |
+| Selisih rekonsiliasi | angka RHPP - angka peternak; "Sama" bila sama pada ketelitian tampilan |
 
 Presisi: FCR tiga angka di belakang koma, deplesi dua. Pembulatan hanya saat menampilkan.
 
@@ -387,7 +387,7 @@ Kartu **Langkah berikutnya** menunjuk tindakan yang sesuai status dan data, jadi
 | Grafik | Chart.js (modul garis saja) | Dimuat hanya di halaman grafik |
 | Cetak | CSS print media | Tanpa pustaka PDF |
 | Impor/ekspor | Unggah CSV (standar), unduhan CSV (recording, BTPA, rekap, laporan) | Ditambah ekspor |
-| Pengujian | PHPUnit terhadap PostgreSQL sungguhan | **460 tes** lulus |
+| Pengujian | PHPUnit terhadap PostgreSQL sungguhan | **478 tes** lulus |
 | CI | GitHub Actions | Baru |
 | Penayangan | Vercel (vercel-php) atau Render/Docker | Baru; Vercel belum diuji |
 
@@ -408,7 +408,7 @@ Pekerjaan kinerja (PR #1): N+1 di halaman recording dihilangkan (73 menjadi 13 k
 | Waktu muat | Di bawah 3 detik pada 3G | Belum diukur |
 | Bahasa | Indonesia, istilah kandang lazim | Dipenuhi; kamus di `config/istilah.php` |
 | Aksesibilitas | Kontras 4,5:1; status berupa kata; label isian | Dipenuhi pada pemeriksaan HTML; tanpa uji pembaca layar |
-| Keamanan | Policy, penguncian di model, foto privat, soft delete | Dipenuhi |
+| Keamanan | Policy, penguncian di model, foto privat, soft delete | Dipenuhi; ditambah header keamanan dan CSP, batas laju, penetralan CSV, dan dependensi tanpa advisory (audit 8 Desember 2026, lihat `docs/PRODUKSI.md`) |
 | Cadangan data | Harian, di luar server utama | **Belum ada** |
 | Offline | Dikecualikan | Tidak dikerjakan |
 
@@ -424,7 +424,7 @@ Pekerjaan kinerja (PR #1): N+1 di halaman recording dihilangkan (73 menjadi 13 k
 | M4 | Sampling dan OVK | Selesai |
 | M5 | Panen dan performa | Selesai |
 | M6 | Rekonsiliasi RHPP, laporan, akses ABK | Selesai |
-| UI 1–5 | Token desain, shell, dashboard, periode, recording, panen, RHPP, laporan, halaman galat | Selesai |
+| UI 1-5 | Token desain, shell, dashboard, periode, recording, panen, RHPP, laporan, halaman galat | Selesai |
 | UI 6 | Peran Pengawas | Dibatalkan |
 | Penyempurnaan | Perbaikan setelah uji coba pertama (18 Nov), fitur Performa, mode demo, mode gelap, istilah awam, halaman masuk baru | Selesai |
 | PR #1 (23 Nov) | Optimasi kinerja, link Google Maps, hapus tipe kandang, dropdown bertema | Selesai |
@@ -437,8 +437,8 @@ Metrik lapangan PRD v3 (retensi antar-periode, kelengkapan entri, selisih ditemu
 
 | Metrik | Hasil |
 |---|---|
-| Tes otomatis | 460 lulus, terhadap PostgreSQL |
-| Aturan bisnis dengan tes | R1–R14 |
+| Tes otomatis | 478 lulus, terhadap PostgreSQL |
+| Aturan bisnis dengan tes | R1-R14 |
 | Data simulasi | 14 periode, semua 7 status terwakili, RHPP sama dan berbeda |
 | Peran | 2, dengan uji bahwa halaman ABK tidak memuat harga atau kata kontrak |
 | Alur lengkap | Wizard periode, catat, sampling, panen, RHPP, tutup, teruji lewat HTTP |
@@ -489,7 +489,7 @@ Metrik lapangan PRD v3 (retensi antar-periode, kelengkapan entri, selisih ditemu
 | 2.1 | Komoditas diubah ke broiler kemitraan inti-plasma atas masukan narasumber ilmu peternakan. Rancangan recording meniru formulir nyata (standar dan aktual berdampingan, paraf PPL, TMA/TRA). Keputusan teknologi ditetapkan |
 | 4.0 | Disesuaikan dengan sistem yang berjalan: dua peran, tujuh status periode, rekonsiliasi Sama/Berbeda tanpa ambang dan tanpa dampak rupiah, istilah "Periode", fitur Performa, panduan pengguna, mode demo, kinerja, link Google Maps, koreksi contoh perhitungan (190 sak). Status tiap kebutuhan dicatat |
 
-## Lampiran A — Hal yang belum dikerjakan (pengembangan lanjutan)
+## Lampiran A, Hal yang belum dikerjakan (pengembangan lanjutan)
 
 1. Hosting HTTPS, cadangan harian, kunci pendaftaran publik, surel sungguhan, kebijakan privasi (UU PDP), dan cara menghapus akun.
 2. Pengingat harian, mode luring atau antrean catat-nanti, pasang ke layar utama (PWA).

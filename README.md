@@ -1,4 +1,4 @@
-# NOA — Catatan Kandang Plasma
+# NOA: Catatan Kandang Plasma
 
 > **Nitip, Openi, Adil.** Aplikasi web untuk **peternak plasma ayam broiler**: mencatat kandang setiap hari dengan mudah, lalu menyandingkan angka sendiri dengan **RHPP** (rekap hasil panen) dari inti, baris demi baris.
 
@@ -25,12 +25,12 @@ Di halaman masuk tekan **Masuk sebagai peternak** atau **Masuk sebagai ABK** (ta
 
 | | |
 |---|---|
-| **Catatan harian cepat** | Tiga isian (pakan, ayam mati, afkir), tombol +/−, **Samakan dengan kemarin**, dan **isi banyak hari sekaligus**. Berjalan nyaman di ponsel (isian 16 px, tombol ≥ 44 px). |
+| **Catatan harian cepat** | Tiga isian (pakan, ayam mati, afkir), tombol +/-, **Samakan dengan kemarin**, dan **isi banyak hari sekaligus**. Berjalan nyaman di ponsel (isian 16 px, tombol >= 44 px). |
 | **Periode dari awal sampai tutup** | Wizard 5 langkah, ringkasan, sampling bobot, OVK, panen bertahap + nomor BTPA, input RHPP, tutup periode, tutup tanpa RHPP, atau hentikan dini. Tujuh status dengan alur jelas. |
 | **Rekonsiliasi RHPP** | 17 baris perbandingan (catatan peternak vs RHPP inti) dengan penanda Sama/Berbeda, keterangan per baris, dan lembar cetak A4. |
 | **Performa** | FCR, IP, deplesi, biaya per kg per periode, tren antar-periode (grafik garis + sparkline), dan **bandingkan dua periode**. |
 | **Mudah dipahami awam** | Tanda tanya penjelas istilah, halaman **Bantuan**, kartu **Langkah berikutnya**, **Mulai di sini**, **Perlu perhatian**, tur panduan, dan panel **Kenapa angkanya begini?** yang menunjukkan rumus dengan angka milik pengguna. |
-| **Bagaimana kalau?** | Kalkulator interaktif: berapa pakan dan rupiah yang bisa dihemat bila FCR atau deplesi lebih baik. |
+| **Bagaimana kalau?** | Kalkulator interaktif (FCR atau deplesi lebih baik, berapa pakan dan rupiah yang dihemat). Saat ini disembunyikan dari tampilan; kodenya ada di `components/simulasi.blade.php`. |
 | **Peran dan keamanan** | Plasma dan ABK; ABK hanya mencatat di satu periode dan tidak melihat biaya, kontrak, atau rekonsiliasi. Otorisasi dengan kebijakan Laravel. |
 | **Tampilan** | Mode terang dan **gelap**, responsif (ponsel, tablet, desktop), notifikasi toast, jam di bilah atas, dan halaman galat 403/404/419/500. |
 | **Unduhan** | Laporan periode (CSV + cetak A4), daftar BTPA, rekap pembanding RHPP, dan riwayat recording. |
@@ -62,7 +62,7 @@ Di halaman masuk tekan **Masuk sebagai peternak** atau **Masuk sebagai ABK** (ta
 - **Backend:** Laravel 13, PHP 8.3, PostgreSQL 17 (batasan CHECK, indeks unik parsial, kolom turunan di basis data)
 - **Frontend:** Blade (komponen anonim), Alpine.js, Tailwind CSS 3 (token desain CSS variabel, tema terang/gelap), Vite, Chart.js (hanya di halaman grafik)
 - **Autentikasi:** Laravel Breeze, kebijakan (`Policy`) per sumber daya
-- **Pengujian:** PHPUnit, **451 tes fitur dan unit** (lihat [docs/PENGUJIAN.md](docs/PENGUJIAN.md))
+- **Pengujian:** PHPUnit, **478 tes fitur dan unit** (lihat [docs/PENGUJIAN.md](docs/PENGUJIAN.md))
 - **Penayangan:** Vercel (runtime PHP komunitas) atau Render/Docker ([docs/DEPLOY.md](docs/DEPLOY.md))
 
 ## Menjalankan secara lokal
@@ -88,8 +88,9 @@ Aktifkan tombol demo dengan `NOA_DEMO=true` di `.env`. Menjalankan tes: `php art
 |---|---|
 | [docs/ERD.md](docs/ERD.md) | Diagram basis data (Mermaid) dan penjelasan tabel |
 | [docs/ALUR-SIKLUS.md](docs/ALUR-SIKLUS.md) | Diagram status periode dan alur penutupan |
-| [docs/ATURAN-BISNIS.md](docs/ATURAN-BISNIS.md) | Aturan bisnis R1–R13 dan rumus perhitungan |
+| [docs/ATURAN-BISNIS.md](docs/ATURAN-BISNIS.md) | Aturan bisnis R1-R13 dan rumus perhitungan |
 | [docs/PENGUJIAN.md](docs/PENGUJIAN.md) | Strategi dan hasil pengujian |
+| [docs/PRODUKSI.md](docs/PRODUKSI.md) | Audit keamanan dan skala, daftar periksa go-live, perkiraan kapasitas, cadangan |
 | [docs/KEPUTUSAN-DESAIN.md](docs/KEPUTUSAN-DESAIN.md) | Alasan desain UI/UX dan teknis |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Langkah penayangan di Vercel dan Render |
 | [docs/NASKAH-DEMO.md](docs/NASKAH-DEMO.md) | Skenario demo ±8 menit |
@@ -107,10 +108,10 @@ app/
 database/             migrasi, pabrik, dan seeder (termasuk SimulasiSeeder)
 resources/views/      tampilan Blade + komponen (x-kpi, x-alert, x-input-satuan, ...)
 resources/js|css/     Alpine.js, Chart.js, token desain Tailwind
-tests/Feature/        451 tes
+tests/Feature/        478 tes
 docs/                 dokumentasi dan tangkapan layar
 ```
 
 ## Tim
 
-Kelompok mata kuliah Pengembangan Aplikasi Web Lanjut — _isi nama anggota di sini_.
+Kelompok mata kuliah Pengembangan Aplikasi Web Lanjut, _isi nama anggota di sini_.

@@ -24,7 +24,7 @@
         <span class="chip-ikon size-11 shrink-0" data-nada="merek"><x-icon name="refresh-cw" class="size-5" /></span>
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-                <h1 class="font-heading text-lg font-semibold leading-snug">Periode {{ $nomor }}</h1>
+                <p class="font-heading text-lg font-semibold leading-snug">Periode {{ $nomor }}</p>
                 <x-status-siklus :siklus="$siklus" />
             </div>
             <p class="mt-0.5 text-[13px] text-ink-secondary">

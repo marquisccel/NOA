@@ -6,17 +6,17 @@ Ada dua jalur. Untuk tugas kuliah, **pilih satu**, dan **uji sebelum hari presen
 |---|---|---|
 | Dukungan PHP | Runtime komunitas `vercel-php` (bukan resmi) | Docker biasa, PHP 8.3 + Apache |
 | Basis data | **Neon** (PostgreSQL gratis, di luar Vercel) | PostgreSQL gratis bawaan Render |
-| Unggah berkas | Tidak tersimpan (disk sementara) → dinonaktifkan | Juga dinonaktifkan di mode demo |
+| Unggah berkas | Tidak tersimpan (disk sementara) -> dinonaktifkan | Juga dinonaktifkan di mode demo |
 | Sesi | Cookie terenkripsi (tanpa tabel) | Basis data |
 | Risiko | Cold start, batas waktu fungsi, runtime komunitas | Layanan gratis "tidur" setelah tidak dipakai (bangun ±30 detik) |
 
 > Kedua jalur memakai **mode demo** (`NOA_DEMO=true`): halaman masuk menampilkan tombol "Coba demo". Data simulasi dibuat otomatis oleh Render saat start pertama; di Vercel dibuat lewat perintah di langkah 4 (atau otomatis saat tombol demo pertama ditekan, ±10 detik).
 
-## Jalur A — Vercel + Neon
+## Jalur A: Vercel + Neon
 
 1. **Neon**: buat proyek PostgreSQL di <https://neon.tech>, salin *connection string* (`postgresql://...?sslmode=require`).
-2. **Vercel**: *Add New → Project* → impor repositori GitHub ini. Biarkan *Framework Preset* = *Other*. `vercel.json` sudah mengatur build (`npm ci && npm run build`), fungsi PHP (`api/index.php`), dan variabel dasar.
-3. **Environment Variables** (Settings → Environment Variables), tambahkan:
+2. **Vercel**: *Add New -> Project* -> impor repositori GitHub ini. Biarkan *Framework Preset* = *Other*. `vercel.json` sudah mengatur build (`npm ci && npm run build`), fungsi PHP (`api/index.php`), dan variabel dasar.
+3. **Environment Variables** (Settings -> Environment Variables), tambahkan:
 
    | Nama | Nilai |
    |---|---|
@@ -37,10 +37,10 @@ Ada dua jalur. Untuk tugas kuliah, **pilih satu**, dan **uji sebelum hari presen
 
 Bila fungsi gagal dimuat (halaman 500 atau tertulis runtime tidak dikenal), periksa *Logs* di dashboard Vercel, lalu pakai **Jalur B**.
 
-## Jalur B — Render (Docker)
+## Jalur B: Render (Docker)
 
 1. Dorong repositori ke GitHub.
-2. <https://render.com> → *New → Blueprint* → pilih repositori. `render.yaml` membuat layanan web (Docker) dan basis data PostgreSQL.
+2. <https://render.com> -> *New -> Blueprint* -> pilih repositori. `render.yaml` membuat layanan web (Docker) dan basis data PostgreSQL.
 3. Setelah *build* selesai, buka alamat layanan. `docker/entrypoint.sh` otomatis menjalankan migrasi dan membuat data demo pada start pertama.
 4. Isi `APP_URL` di *Environment* dengan alamat layanan (opsional, untuk tautan absolut).
 

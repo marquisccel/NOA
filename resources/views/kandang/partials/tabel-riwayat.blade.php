@@ -22,10 +22,10 @@
                     <th scope="row" class="font-bold">Periode {{ $nomor[$s->id] ?? 1 }}</th>
                     <td class="whitespace-nowrap">{{ $s->tanggal_masuk->translatedFormat('j M Y') }}</td>
                     <td class="whitespace-nowrap">{{ F::angka($s->populasi, 0) }} ekor</td>
-                    <td class="whitespace-nowrap">{{ isset($ayamDipanen[$s->id]) ? F::angka($ayamDipanen[$s->id], 0).' ekor' : '—' }}</td>
+                    <td class="whitespace-nowrap">{{ isset($ayamDipanen[$s->id]) ? F::angka($ayamDipanen[$s->id], 0).' ekor' : '-' }}</td>
                     <td><x-status-siklus :siklus="$s" /></td>
-                    <td class="whitespace-nowrap">{{ ($panenTerakhir[$s->id] ?? null)?->translatedFormat('j M Y') ?? '—' }}</td>
-                    <td class="whitespace-nowrap">{{ $s->tanggal_rechick?->translatedFormat('j M Y') ?? '—' }}</td>
+                    <td class="whitespace-nowrap">{{ ($panenTerakhir[$s->id] ?? null)?->translatedFormat('j M Y') ?? '-' }}</td>
+                    <td class="whitespace-nowrap">{{ $s->tanggal_rechick?->translatedFormat('j M Y') ?? '-' }}</td>
                     <td class="text-right"><a href="{{ route('siklus.show', $s) }}" class="inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-semibold text-ink-brand hover:underline">Lihat periode</a></td>
                 </tr>
             @endforeach
@@ -41,8 +41,8 @@
                     <span class="font-heading text-base font-semibold">Periode {{ $nomor[$s->id] ?? 1 }}</span>
                     <x-status-siklus :siklus="$s" />
                 </span>
-                <span class="text-[13px] text-ink-secondary">DOC {{ $s->tanggal_masuk->translatedFormat('j M Y') }} · awal {{ F::angka($s->populasi, 0) }} ekor · dipanen {{ isset($ayamDipanen[$s->id]) ? F::angka($ayamDipanen[$s->id], 0).' ekor' : '—' }}</span>
-                <span class="text-[13px] text-ink-secondary">Panen terakhir {{ ($panenTerakhir[$s->id] ?? null)?->translatedFormat('j M Y') ?? '—' }} · Re-chick-in {{ $s->tanggal_rechick?->translatedFormat('j M Y') ?? '—' }}</span>
+                <span class="text-[13px] text-ink-secondary">DOC {{ $s->tanggal_masuk->translatedFormat('j M Y') }} · awal {{ F::angka($s->populasi, 0) }} ekor · dipanen {{ isset($ayamDipanen[$s->id]) ? F::angka($ayamDipanen[$s->id], 0).' ekor' : '-' }}</span>
+                <span class="text-[13px] text-ink-secondary">Panen terakhir {{ ($panenTerakhir[$s->id] ?? null)?->translatedFormat('j M Y') ?? '-' }} · Re-chick-in {{ $s->tanggal_rechick?->translatedFormat('j M Y') ?? '-' }}</span>
             </a>
         </li>
     @endforeach

@@ -98,7 +98,7 @@ class PerformaUnduhTest extends TestCase
         $this->actingAs($this->peternak)->get(route('performa.index'))->assertOk()
             ->assertSee('Performa')->assertSee('Ringkasan · Tahun 2026')->assertSee('Periode dipanen')->assertSee('Total panen')->assertSee('2.904 ekor')->assertSee('1,652')
             ->assertSee('Semua waktu')->assertSee('Per bulan')->assertSee('Per tahun')->assertSee('November 2026 (bulan ini)')->assertSee('Tahun 2026 (tahun ini)')
-            ->assertSee('Sebelumnya: –')->assertSee('Periode yang dipanen')->assertSee('IP per periode')->assertSee('FCR per periode')->assertSee(route('laporan.siklus', $this->siklus), false)
+            ->assertSee('Sebelumnya: -')->assertSee('Periode yang dipanen')->assertSee('IP per periode')->assertSee('FCR per periode')->assertSee(route('laporan.siklus', $this->siklus), false)
             ->assertSeeInOrder(['<option value="2026" selected', 'Tahun 2026 (tahun ini)'], false);
     }
 

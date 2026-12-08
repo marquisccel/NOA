@@ -59,7 +59,7 @@
                 <main class="auth flex flex-col gap-5 p-6 sm:p-9 lg:justify-center lg:gap-5 lg:px-10 lg:py-7 [@media(max-height:780px)]:lg:py-4 [@media(max-height:780px)]:gap-3 [@media(max-height:780px)]:sm:p-7">
                     <div class="flex items-center justify-between">
                         <a href="{{ route('login') }}" aria-label="NOA, ke halaman masuk" class="inline-flex"><x-logo /></a>
-                        <button type="button" x-data="tema()" @click="alternatif()" :aria-label="gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'"
+                        <button type="button" x-data="tema()" @click="alternatif()" aria-label="Ganti tema" :aria-label="gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'"
                             class="kaca-chip grid size-10 place-items-center rounded-full text-ink-secondary transition hover:text-ink active:scale-95">
                             <x-icon name="moon" class="size-[18px]" x-show="! gelap" />
                             <x-icon name="sun" class="size-[18px]" x-show="gelap" x-cloak />

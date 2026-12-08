@@ -26,7 +26,7 @@
                 </form>
 
                 @if ($abk->isEmpty())
-                    <p class="border-t border-line-subtle px-5 py-10 text-center text-sm text-ink-secondary">Tidak ada akun ABK dengan “{{ $q }}”.</p>
+                    <p class="border-t border-line-subtle px-5 py-10 text-center text-sm text-ink-secondary">Tidak ada akun ABK dengan "{{ $q }}".</p>
                 @else
                     <div class="overflow-x-auto">
                         <table class="tabel">
@@ -48,7 +48,7 @@
                                             <span class="font-bold">{{ $a->name }}</span>
                                         </th>
                                         <td class="text-ink-secondary">{{ $a->email }}</td>
-                                        <td>{{ $s ? $s->kandang->nama_farm.' · Periode '.($nomor[$s->id] ?? 1) : '— (belum ditugaskan)' }}</td>
+                                        <td>{{ $s ? $s->kandang->nama_farm.' · Periode '.($nomor[$s->id] ?? 1) : 'Belum ditugaskan' }}</td>
                                         <td><x-badge :variant="$a->aktif ? 'success' : 'neutral'" :dot="true">{{ $a->aktif ? 'Aktif' : 'Nonaktif' }}</x-badge></td>
                                         <td class="whitespace-nowrap text-right">
                                             <a href="{{ route('abk.edit', $a) }}" class="inline-flex min-h-11 items-center px-2 text-[13px] font-semibold text-ink-brand hover:underline">Ubah</a>

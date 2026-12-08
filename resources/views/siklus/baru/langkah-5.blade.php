@@ -5,8 +5,8 @@
     $k = $draf['kontrak'] ?? [];
     $b = $draf['bonus'] ?? [];
     $s = $draf['standar'] ?? [];
-    $tgl = fn ($t) => $t ? \Illuminate\Support\Carbon::parse($t)->translatedFormat('j M Y') : '–';
-    $rp = fn ($n, $satuan = null) => $n === null || $n === '' ? '–' : 'Rp '.F::angka($n, 0).($satuan ? ' / '.$satuan : '');
+    $tgl = fn ($t) => $t ? \Illuminate\Support\Carbon::parse($t)->translatedFormat('j M Y') : '-';
+    $rp = fn ($n, $satuan = null) => $n === null || $n === '' ? '-' : 'Rp '.F::angka($n, 0).($satuan ? ' / '.$satuan : '');
     $bonus = ['fcr' => 'Bonus FCR', 'deplesi' => 'Bonus deplesi', 'ip' => 'Bonus IP', 'harga_pasar' => 'Bonus harga pasar'];
     $bagian = fn ($judul, $no) => compact('judul', 'no');
 @endphp
@@ -20,8 +20,8 @@
             [1, 'Identitas & DOC', [
                 ['DOC masuk', $tgl($i['tanggal_masuk'] ?? null)],
                 ['Jumlah ayam awal', F::angka($i['populasi'] ?? 0, 0).' ekor'],
-                ['Strain · pakan', ($i['strain_doc'] ?? '–').' · '.($i['jenis_pakan'] ?? '–')],
-                ['PPL · inti', ($i['nama_ppl'] ?? '–').' · '.($i['nama_inti'] ?? '–')],
+                ['Strain · pakan', ($i['strain_doc'] ?? '-').' · '.($i['jenis_pakan'] ?? '-')],
+                ['PPL · inti', ($i['nama_ppl'] ?? '-').' · '.($i['nama_inti'] ?? '-')],
                 ['Bobot per sak', rtrim(rtrim(number_format((float) ($i['bobot_sak_kg'] ?? 0), 2, ',', '.'), '0'), ',').' kg'],
             ]],
             [2, 'Kontrak', [
@@ -32,8 +32,8 @@
             ]],
             [3, 'Skema bonus', collect($bonus)->map(fn ($label, $j) => [$label, ($b['bonus_'.$j] ?? false) ? 'Aktif · '.$rp($b['nilai_bonus_'.$j] ?? null, 'kg') : 'Nonaktif'])->values()->all()],
             [4, 'Standar harian', [
-                ['Tabel standar', ($s['dilewati'] ?? false) ? 'Belum ada — dilewati' : count($s['rows'] ?? []).' baris ('.($s['nama'] ?? '').')'],
-                ['Dampak', ($s['dilewati'] ?? false) ? 'Kolom standar tampil “–” sampai diunggah' : 'Kolom standar terisi di semua layar periode'],
+                ['Tabel standar', ($s['dilewati'] ?? false) ? 'Belum ada, dilewati' : count($s['rows'] ?? []).' baris ('.($s['nama'] ?? '').')'],
+                ['Dampak', ($s['dilewati'] ?? false) ? 'Kolom standar tampil "-" sampai diunggah' : 'Kolom standar terisi di semua layar periode'],
             ]],
         ] as [$no, $judul, $baris])
             <section class="rounded-md border border-line-subtle p-4">

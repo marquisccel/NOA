@@ -65,8 +65,8 @@
                 <x-kpi label="Kandang Aktif" :value="F::angka($ringkasan['kandang_aktif'], 0)"
                        :caption="$ringkasan['kandang_aktif'] ? 'Punya periode yang belum ditutup' : 'Tidak ada periode terbuka'" icon="house" nada="emas" />
                 <x-kpi label="Periode Berjalan" :value="F::angka($ringkasan['siklus_berjalan'], 0)"
-                       :caption="$ringkasan['siklus_berjalan'] ? 'Masih dalam pemeliharaan' : '—'" icon="refresh-cw" nada="persik" />
-                <x-kpi label="Populasi Ayam Aktif" :value="$ringkasan['siklus_berjalan'] ? F::angka($ringkasan['populasi_aktif'], 0) : '—'"
+                       :caption="$ringkasan['siklus_berjalan'] ? 'Masih dalam pemeliharaan' : '-'" icon="refresh-cw" nada="persik" />
+                <x-kpi label="Populasi Ayam Aktif" :value="$ringkasan['siklus_berjalan'] ? F::angka($ringkasan['populasi_aktif'], 0) : '-'"
                        :caption="$ringkasan['siklus_berjalan'] ? 'Ekor, dari periode berjalan' : 'Belum ada periode berjalan'" icon="feather" nada="biru" />
             </div>
 

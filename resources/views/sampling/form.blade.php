@@ -68,7 +68,7 @@
 
                 <x-input-satuan name="jumlah_sampel" label="Jumlah sampel *" satuan="ekor" step="1" min="1" inputmode="numeric" :value="$sampling->jumlah_sampel" x-model="jumlah" required autofocus />
                 <p class="-mt-3 text-xs" :class="kurang ? 'font-semibold text-warning-text' : 'text-ink-muted'">
-                    <span x-text="persen === null ? 'Min. ' + fmt(minimal) + ' ekor' : fmt(persen, 2) + '% dari populasi hidup' + (kurang ? ' — di bawah 5%' : '')">Min. {{ F::angka(ceil($ayamHidup * 0.05), 0) }} ekor</span>
+                    <span x-text="persen === null ? 'Min. ' + fmt(minimal) + ' ekor' : fmt(persen, 2) + '% dari populasi hidup' + (kurang ? ', di bawah 5%' : '')">Min. {{ F::angka(ceil($ayamHidup * 0.05), 0) }} ekor</span>
                 </p>
                 <x-input-satuan name="total_bobot_kg" label="Total bobot *" satuan="kg" step="0.001" min="0" inputmode="decimal" :value="$sampling->total_bobot_kg" x-model="total" required
                     hint="Bobot seluruh sampel ditimbang" />
@@ -76,7 +76,7 @@
                 <div x-cloak :class="kurang ? '' : 'hidden'">
                     <x-alert variant="warning">
                         <p class="font-semibold">Sampel kurang representatif</p>
-                        <p><span x-text="fmt(num(jumlah))"></span> ekor = <span x-text="persen === null ? '' : fmt(persen, 2)"></span>% dari <span x-text="fmt(hidup)"></span> ekor hidup (minimal 5% ≈ <span x-text="fmt(minimal)"></span> ekor). Anda tetap bisa menyimpan; hasil ditandai “kurang representatif”.</p>
+                        <p><span x-text="fmt(num(jumlah))"></span> ekor = <span x-text="persen === null ? '' : fmt(persen, 2)"></span>% dari <span x-text="fmt(hidup)"></span> ekor hidup (minimal 5% ~ <span x-text="fmt(minimal)"></span> ekor). Anda tetap bisa menyimpan; hasil ditandai "kurang representatif".</p>
                     </x-alert>
                 </div>
 
@@ -91,25 +91,25 @@
                 <dl class="space-y-3 text-sm">
                     <div class="rounded-md border border-line-subtle p-3.5">
                         <dt class="text-xs text-ink-secondary">ABW</dt>
-                        <dd class="font-heading text-2xl font-semibold"><span x-text="abw === null ? '–' : fmt(abw) + ' g'">–</span></dd>
+                        <dd class="font-heading text-2xl font-semibold"><span x-text="abw === null ? '-' : fmt(abw) + ' g'">-</span></dd>
                         <dd class="text-xs text-ink-muted"><span x-text="std ? 'Standar hari ke-' + hari + ': ' + fmt(std) + ' g' : tanpaStandar"></span></dd>
                     </div>
                     <div class="rounded-md border border-line-subtle p-3.5">
                         <dt class="text-xs text-ink-secondary">Selisih vs standar</dt>
                         <dd class="font-heading text-xl font-semibold" :class="selisih === null ? '' : (selisih >= 0 ? 'text-success-text' : 'text-warning-text')">
-                            <span x-text="selisih === null ? '–' : (selisih >= 0 ? '+' : '−') + fmt(Math.abs(selisih), 1) + '%'">–</span>
+                            <span x-text="selisih === null ? '-' : (selisih >= 0 ? '+' : '-') + fmt(Math.abs(selisih), 1) + '%'">-</span>
                         </dd>
                         <dd class="text-xs text-ink-muted"><span x-text="selisih === null ? '' : (selisih >= 0 ? 'Di atas standar' : 'Di bawah standar')"></span></dd>
                     </div>
                     <div class="rounded-md border border-line-subtle p-3.5">
                         <dt class="text-xs text-ink-secondary">ADG</dt>
-                        <dd class="font-heading text-xl font-semibold"><span x-text="adg === null ? '–' : fmt(adg) + ' g/hari'">–</span></dd>
+                        <dd class="font-heading text-xl font-semibold"><span x-text="adg === null ? '-' : fmt(adg) + ' g/hari'">-</span></dd>
                         <dd class="text-xs text-ink-muted">Dari sampling sebelumnya</dd>
                     </div>
                     <div class="rounded-md border border-line-subtle p-3.5">
                         <dt class="text-xs text-ink-secondary">Proporsi sampel</dt>
-                        <dd class="font-heading text-xl font-semibold" :class="kurang ? 'text-warning-text' : ''"><span x-text="persen === null ? '–' : fmt(persen, 2) + '%'">–</span></dd>
-                        <dd class="text-xs text-ink-muted"><span x-text="persen === null ? '' : (kurang ? 'Kurang representatif (< 5%)' : 'Representatif (≥ 5%)')"></span></dd>
+                        <dd class="font-heading text-xl font-semibold" :class="kurang ? 'text-warning-text' : ''"><span x-text="persen === null ? '-' : fmt(persen, 2) + '%'">-</span></dd>
+                        <dd class="text-xs text-ink-muted"><span x-text="persen === null ? '' : (kurang ? 'Kurang representatif (< 5%)' : 'Representatif (>= 5%)')"></span></dd>
                     </div>
                 </dl>
                 <p class="text-xs text-ink-muted">Petunjuk saja; angka yang disimpan dihitung ulang oleh server.</p>

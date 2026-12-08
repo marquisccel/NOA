@@ -4,11 +4,11 @@
     $penanda = [
         'sama' => ['success', 'Sama', 'Sama'],
         'berbeda' => ['warning', 'Berbeda', 'Beda'],
-        'tidak' => ['neutral', 'Tidak dibandingkan', '–'],
+        'tidak' => ['neutral', 'Tidak dibandingkan', '-'],
     ];
 @endphp
 
-{{-- Tabel rekonsiliasi: catatan peternak vs RHPP inti. Selisih = RHPP − peternak. --}}
+{{-- Tabel rekonsiliasi: catatan peternak vs RHPP inti. Selisih = RHPP - peternak. --}}
 <div class="{{ $cetak ? '' : 'overflow-x-auto kartu' }}">
     <table class="{{ $cetak ? 'w-full border-collapse text-[11px]' : 'tabel min-w-[960px]' }}">
         <caption class="sr-only">Perbandingan catatan peternak dengan RHPP inti</caption>
@@ -17,7 +17,7 @@
                 <th scope="col">{{ $cetak ? 'Baris' : 'Baris' }}</th>
                 <th scope="col">{{ $cetak ? 'Catatan peternak' : 'Catatan peternak' }}</th>
                 <th scope="col">RHPP inti</th>
-                <th scope="col">Selisih{{ $cetak ? '' : ' (RHPP − peternak)' }}</th>
+                <th scope="col">Selisih{{ $cetak ? '' : ' (RHPP - peternak)' }}</th>
                 <th scope="col">{{ $cetak ? 'Ket.' : 'Penanda' }}</th>
                 <th scope="col">Keterangan</th>
             </tr>
@@ -30,15 +30,15 @@
                 @endphp
                 <tr @if ($cetak) class="border-b border-gray-400 align-top" @endif>
                     <th scope="row" class="{{ $cetak ? 'py-1 pr-2 text-left font-semibold' : '' }}">{{ $b['label'] }}</th>
-                    <td class="{{ $cetak ? 'py-1 pr-2' : '' }}">{{ $b['peternak'] ?? '–' }}</td>
-                    <td class="{{ $cetak ? 'py-1 pr-2' : '' }}">{{ $b['rhpp'] ?? '–' }}</td>
-                    <td class="{{ $cetak ? 'py-1 pr-2' : '' }} font-semibold">{{ $b['selisih'] ?? '–' }}</td>
+                    <td class="{{ $cetak ? 'py-1 pr-2' : '' }}">{{ $b['peternak'] ?? '-' }}</td>
+                    <td class="{{ $cetak ? 'py-1 pr-2' : '' }}">{{ $b['rhpp'] ?? '-' }}</td>
+                    <td class="{{ $cetak ? 'py-1 pr-2' : '' }} font-semibold">{{ $b['selisih'] ?? '-' }}</td>
                     <td class="{{ $cetak ? 'py-1 pr-2' : '' }}">
                         @if ($p)
                             @if ($cetak)<span class="font-semibold">{{ $p[2] }}</span>
                             @else<x-badge :variant="$p[0]">{{ $p[1] }}</x-badge>@endif
                         @else
-                            <span class="text-ink-muted">–</span>
+                            <span class="text-ink-muted">-</span>
                         @endif
                     </td>
                     <td class="{{ $cetak ? 'py-1' : 'min-w-64 max-w-sm' }}">
@@ -57,7 +57,7 @@
                                     class="block w-full rounded-md border-line-control bg-surface px-3 py-2 text-base focus:border-brand focus:ring-1 focus:ring-brand">{{ old('catatan.'.$b['kunci'], $b['catatan']) }}</textarea>
                             </div>
                         @else
-                            <span class="{{ $cetak ? '' : 'text-[13px] text-ink-secondary' }}">{{ filled($b['catatan']) ? $b['catatan'] : '–' }}</span>
+                            <span class="{{ $cetak ? '' : 'text-[13px] text-ink-secondary' }}">{{ filled($b['catatan']) ? $b['catatan'] : '-' }}</span>
                         @endif
                     </td>
                 </tr>

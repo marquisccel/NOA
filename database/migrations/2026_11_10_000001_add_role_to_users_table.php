@@ -10,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            // peternak | abk | pengawas — daftar nilai dikunci di App\Models\User, bukan enum.
+            // peternak | abk | pengawas, daftar nilai dikunci di App\Models\User, bukan enum.
             $table->string('role', 20)->default('peternak')->after('password');
         });
 

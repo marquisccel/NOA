@@ -232,7 +232,7 @@ class SiklusBaruController extends Controller
         $standar = $draf['standar'] ?? null;
 
         if (! $standar || (! $standar['dilewati'] && ! $standar['rows'])) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['file' => 'Unggah file CSV standar, atau pilih “Lewati, isi nanti”.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['file' => 'Unggah file CSV standar, atau pilih "Lewati, isi nanti".']);
         }
         if ($standar['errors']) {
             throw \Illuminate\Validation\ValidationException::withMessages(['file' => 'Perbaiki baris yang bermasalah lalu unggah ulang, atau lewati.']);

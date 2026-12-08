@@ -230,7 +230,7 @@ select:not([multiple]) {
     .bilah-jalan { animation: none; transform: scaleX(0.6); }
 }
 
-/* ===== Halaman tamu (masuk/daftar): latar aurora, panel gambar berisi ayam 3D, dan kartu kaca ===== */
+/* Halaman tamu (masuk/daftar): latar aurora, panel gambar berisi maskot ayam, dan kartu kaca. */
 .latar {
     --a1: #d9ece3;
     --a2: #f0e7d0;
@@ -563,7 +563,7 @@ body.isi-kaca .latar i { animation: none; will-change: auto; }
 }
 
 
-/* ===== Aplikasi (setelah masuk): latar aurora, kartu kaca, dan maskot, satu aliran dengan halaman masuk ===== */
+/* Aplikasi (setelah masuk): latar aurora, kartu kaca, dan maskot, satu aliran dengan halaman masuk. */
 @layer components {
     /*
      * Kartu tidak memakai backdrop-filter: ada puluhan per halaman dan tiap kartu memaksa blur latar dihitung ulang

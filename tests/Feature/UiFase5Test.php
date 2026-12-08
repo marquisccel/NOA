@@ -99,7 +99,7 @@ class UiFase5Test extends TestCase
 
         $this->actingAs($this->peternak)->get(route('panen.index', $this->siklus))->assertSee('Selisih jumlah ayam: 16 ekor belum tercatat')->assertSee('NOA tidak menyeimbangkan angka otomatis');
         $this->actingAs($this->peternak)->get(route('panen.selisih', $this->siklus))->assertOk()
-            ->assertSee('Jumlah ayam awal (DOC)')->assertSee('Ayam mati (recording)')->assertSee('86 ekor')->assertSee('Ayam afkir (recording)')->assertSee('4.984 ekor')->assertSee('−16 ekor')
+            ->assertSee('Jumlah ayam awal (DOC)')->assertSee('Ayam mati (recording)')->assertSee('86 ekor')->assertSee('Ayam afkir (recording)')->assertSee('4.984 ekor')->assertSee('-16 ekor')
             ->assertSee('Periksa recording')->assertSee('Periksa tahap panen');
     }
 

@@ -1,5 +1,5 @@
 # Cadangan penayangan gratis (Render): satu layanan web Docker + satu basis data PostgreSQL.
-# Cara pakai: Render → New → Blueprint → pilih repositori ini.
+# Cara pakai: Render: New, Blueprint, pilih repositori ini.
 services:
   - type: web
     name: noa

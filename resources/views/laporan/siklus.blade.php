@@ -5,7 +5,7 @@
     $adaGrafik = collect($grafik['labels'])->isNotEmpty();
     $sudahPanen = $p['jumlah_tahap'] > 0;
     $subtitle = 'Periode '.$nomor.' · '.$siklus->kandang->nama_farm.($siklus->tanggal_panen ? ' · data s.d. panen terakhir '.$siklus->tanggal_panen->translatedFormat('j M Y') : '');
-    $porsi = fn ($n) => $biaya['total'] > 0 && $n !== null ? F::angka($n / $biaya['total'] * 100, 1).'%' : '–';
+    $porsi = fn ($n) => $biaya['total'] > 0 && $n !== null ? F::angka($n / $biaya['total'] * 100, 1).'%' : '-';
     $sisaSak = $p['pakan_masuk_sak'] - $p['pakan_bersih_sak'];
 @endphp
 
@@ -32,14 +32,14 @@
             <x-kpi label="ABW panen" istilah="abw" :value="F::angka($p['abw'], 3).' kg'" :caption="$sudahPanen ? F::angka($p['total_ekor'], 0).' ekor' : null" />
             <x-kpi label="IP" istilah="ip" :value="F::angka($p['ip'], 0)" caption="Rumus kemitraan" />
             <x-kpi label="Umur panen" :value="F::angka($p['umur_panen']).' hari'" :caption="$sudahPanen ? 'Berbobot '.$p['jumlah_tahap'].' tahap' : null" />
-            <x-kpi label="Biaya produksi" :value="$biaya['per_kg'] === null ? '–' : 'Rp '.F::angka($biaya['per_kg'], 0)" :caption="'per kg · total '.($biaya['lengkap'] ? $rp($biaya['total']) : $rp($biaya['total']).' (belum lengkap)')" />
+            <x-kpi label="Biaya produksi" :value="$biaya['per_kg'] === null ? '-' : 'Rp '.F::angka($biaya['per_kg'], 0)" :caption="'per kg · total '.($biaya['lengkap'] ? $rp($biaya['total']) : $rp($biaya['total']).' (belum lengkap)')" />
         </div>
 
         <x-penjelasan-rumus :siklus="$siklus" />
         <x-simulasi :siklus="$siklus" />
 
         @if ($p['selisih_populasi'] !== 0 && $sudahPanen)
-            <x-alert variant="warning"><p class="font-semibold">Selisih jumlah ayam {{ F::angka(abs($p['selisih_populasi']), 0) }} ekor</p><p>Panen + deplesi ≠ populasi awal. <a href="{{ route('panen.selisih', $siklus) }}" class="font-semibold underline">Lihat rincian</a></p></x-alert>
+            <x-alert variant="warning"><p class="font-semibold">Selisih jumlah ayam {{ F::angka(abs($p['selisih_populasi']), 0) }} ekor</p><p>Panen + deplesi tidak sama dengan populasi awal. <a href="{{ route('panen.selisih', $siklus) }}" class="font-semibold underline">Lihat rincian</a></p></x-alert>
         @endif
 
         <section class="space-y-3" aria-labelledby="biaya-judul">
@@ -65,8 +65,8 @@
                     <tbody><tr>
                         <th scope="row">Biaya produksi</th>
                         <td class="text-ink-secondary">{{ $sudahPanen ? $rp($biaya['total']).' ÷ '.F::angka($p['total_tonase'], 0).' kg · ÷ '.F::angka($p['total_ekor'], 0).' ekor' : 'menunggu panen' }}</td>
-                        <td class="text-right">{{ $biaya['per_kg'] === null ? '–' : 'Rp '.F::angka($biaya['per_kg'], 0) }}</td>
-                        <td class="text-right">{{ $biaya['per_ekor'] === null ? '–' : 'Rp '.F::angka($biaya['per_ekor'], 0) }}</td>
+                        <td class="text-right">{{ $biaya['per_kg'] === null ? '-' : 'Rp '.F::angka($biaya['per_kg'], 0) }}</td>
+                        <td class="text-right">{{ $biaya['per_ekor'] === null ? '-' : 'Rp '.F::angka($biaya['per_ekor'], 0) }}</td>
                     </tr></tbody>
                 </table>
             </div>

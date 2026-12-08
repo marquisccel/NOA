@@ -41,7 +41,7 @@
                     <div class="flex flex-col items-center gap-2 border-t border-[#E1E6E2] px-6 py-12 text-center">
                         <span class="grid size-12 place-items-center rounded-full bg-tint text-ink-brand"><x-icon name="search-x" class="size-6" /></span>
                         <p class="font-heading text-lg font-semibold">
-                            @if ($q !== '') Tidak ada kandang dengan nama “{{ $q }}” @else Tidak ada kandang yang cocok @endif
+                            @if ($q !== '') Tidak ada kandang dengan nama "{{ $q }}" @else Tidak ada kandang yang cocok @endif
                         </p>
                         <p class="text-sm text-ink-secondary">Periksa ejaan atau hapus filter yang aktif.</p>
                         <x-button variant="secondary" :href="route('kandang.index')" class="mt-2">Hapus pencarian &amp; filter</x-button>
@@ -71,10 +71,10 @@
                                             <span class="mt-0.5 block text-xs text-ink-secondary">{{ $k->alamat ?: 'Alamat belum diisi' }}</span>
                                         </th>
                                         <td class="whitespace-nowrap">{{ F::angka($k->kapasitas, 0) }} ekor</td>
-                                        <td class="whitespace-nowrap">{{ $s ? 'Periode '.($nomor[$s->id] ?? 1) : '—' }}</td>
+                                        <td class="whitespace-nowrap">{{ $s ? 'Periode '.($nomor[$s->id] ?? 1) : '-' }}</td>
                                         <td>@if ($s)<x-status-siklus :siklus="$s" />@else<x-badge variant="neutral">Tidak ada periode</x-badge>@endif</td>
-                                        <td class="whitespace-nowrap">{{ $s ? $s->tanggal_masuk->translatedFormat('j M Y') : '—' }}</td>
-                                        <td class="whitespace-nowrap">{{ $s ? 'Hari ke-'.$s->umurHari() : '—' }}</td>
+                                        <td class="whitespace-nowrap">{{ $s ? $s->tanggal_masuk->translatedFormat('j M Y') : '-' }}</td>
+                                        <td class="whitespace-nowrap">{{ $s ? 'Hari ke-'.$s->umurHari() : '-' }}</td>
                                         <td class="text-right"><a href="{{ route('kandang.show', $k) }}" class="inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-semibold text-ink-brand hover:underline">Detail kandang</a></td>
                                     </tr>
                                 @endforeach

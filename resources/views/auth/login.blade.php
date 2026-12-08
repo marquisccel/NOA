@@ -39,7 +39,7 @@
 
         <x-button class="w-full !min-h-[52px] !rounded-[14px] text-[15px]" x-bind:disabled="memproses">
             <span :class="memproses ? 'hidden' : ''" class="inline-flex items-center gap-2"><x-icon name="arrow-right" class="size-4" /> Masuk</span>
-            <span x-cloak :class="memproses ? 'inline-flex' : 'hidden'" class="items-center gap-2"><x-icon name="loader-circle" class="size-4 animate-spin" /> Memproses…</span>
+            <span x-cloak :class="memproses ? 'inline-flex' : 'hidden'" class="items-center gap-2"><x-icon name="loader-circle" class="size-4 animate-spin" /> Memproses...</span>
         </x-button>
     </form>
 

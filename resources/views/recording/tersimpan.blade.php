@@ -46,7 +46,7 @@
                     </div>
                     <div class="rounded-md border border-line-subtle p-3.5">
                         <dt class="text-xs text-ink-secondary">FCR berjalan</dt>
-                        <dd class="mt-1 font-heading text-2xl font-semibold">{{ $b['fcr_berjalan'] === null ? '–' : F::angka($b['fcr_berjalan'], 3) }}</dd>
+                        <dd class="mt-1 font-heading text-2xl font-semibold">{{ $b['fcr_berjalan'] === null ? '-' : F::angka($b['fcr_berjalan'], 3) }}</dd>
                         @if ($fcrKet)<dd class="text-xs text-ink-muted">{{ $fcrKet }}</dd>@endif
                     </div>
                 </dl>

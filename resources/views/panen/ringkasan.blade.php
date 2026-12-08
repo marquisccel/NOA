@@ -25,7 +25,7 @@
                 <x-kpi label="Deplesi" istilah="deplesi" :value="F::angka($p['deplesi_persen']).'%'" :caption="F::angka($p['deplesi'], 0).' ekor · daya hidup '.F::angka($p['liveability']).'%'" />
                 <x-kpi label="FCR" istilah="fcr" :value="F::angka($p['fcr'], 3)" :caption="'Pakan '.F::angka($p['pakan_bersih_kg'], 0).' kg ÷ '.F::angka($p['total_tonase'], 0).' kg'" />
                 <x-kpi label="IP" istilah="ip" :value="F::angka($p['ip'], 0)" caption="Rumus kemitraan" />
-                <x-kpi label="Selisih jumlah ayam" istilah="selisih_populasi" :value="F::angka(abs($selisih), 0).' ekor'" :caption="$selisih === 0 ? 'Seimbang' : 'Belum tercatat — lihat rincian'">
+                <x-kpi label="Selisih jumlah ayam" istilah="selisih_populasi" :value="F::angka(abs($selisih), 0).' ekor'" :caption="$selisih === 0 ? 'Seimbang' : 'Belum tercatat, lihat rincian'">
                     @if ($selisih !== 0)<a href="{{ route('panen.selisih', $siklus) }}" class="inline-flex min-h-11 items-center text-[13px] font-semibold text-ink-brand hover:underline">Lihat rincian</a>@endif
                 </x-kpi>
             </div>
@@ -36,7 +36,7 @@
                     <li><strong class="text-ink">Umur panen</strong> = Σ(ekor × umur) ÷ Σ ekor = ({{ $umurRumus }}) ÷ {{ F::angka($p['total_ekor'], 0) }} = {{ F::angka($p['umur_panen']) }} hari</li>
                     <li><strong class="text-ink">ABW panen</strong> = total tonase ÷ total ekor = {{ F::angka($p['total_tonase'], 0) }} ÷ {{ F::angka($p['total_ekor'], 0) }} = {{ F::angka($p['abw'], 3) }} kg</li>
                     <li><strong class="text-ink">FCR</strong> = total pakan terpakai (kg) ÷ total tonase panen (kg)</li>
-                    <li><strong class="text-ink">IP</strong> = (daya hidup % × ABW kg) ÷ (FCR × umur panen) × 100 — rumus mengikuti konfigurasi kemitraan</li>
+                    <li><strong class="text-ink">IP</strong> = (daya hidup % × ABW kg) ÷ (FCR × umur panen) × 100, rumus mengikuti konfigurasi kemitraan</li>
                 </ul>
             </section>
         @endif

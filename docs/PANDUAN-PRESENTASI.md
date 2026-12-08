@@ -16,11 +16,11 @@ Untuk mata kuliah Pengembangan Aplikasi Web Lanjut. Bagian 1 adalah pertanyaan y
 ### B. Arsitektur dan MVC
 | Pertanyaan | Jawaban singkat |
 |---|---|
-| Pola arsitekturnya? | MVC Laravel: route → controller → (form request, policy, service) → model → view Blade. Logika hitung ada di `app/Services`, bukan di controller atau view. |
+| Pola arsitekturnya? | MVC Laravel: route -> controller -> (form request, policy, service) -> model -> view Blade. Logika hitung ada di `app/Services`, bukan di controller atau view. |
 | Mengapa ada folder Services? | Controller dijaga tipis. Rumus ada di `PerformanceCalculator` (murni, tanpa basis data) sehingga mudah diuji dengan contoh dari PRD. |
 | Mengapa Blade + Alpine, bukan React atau Livewire? | Aplikasi berbasis formulir, dipakai di ponsel dan jaringan 3G. Blade merender di server (halaman ringan), Alpine hanya untuk interaksi kecil. Livewire membutuhkan bolak-balik server tiap interaksi; SPA memberatkan unduhan. |
 | Apa itu komponen Blade yang dipakai? | Komponen anonim di `resources/views/components` (`x-kpi`, `x-button`, `x-field`, `x-alert`, `x-badge`, `x-empty-state`). Dipakai ulang di semua halaman supaya tampilan konsisten. |
-| Bagaimana alur satu request? | `routes/web.php` → middleware (`auth`, `peternak`) → controller → `Gate::authorize` (policy) → validasi (FormRequest) → model/service → redirect atau view. |
+| Bagaimana alur satu request? | `routes/web.php` -> middleware (`auth`, `peternak`) -> controller -> `Gate::authorize` (policy) -> validasi (FormRequest) -> model/service -> redirect atau view. |
 
 ### C. Basis data
 | Pertanyaan | Jawaban singkat |
@@ -31,7 +31,7 @@ Untuk mata kuliah Pengembangan Aplikasi Web Lanjut. Bagian 1 adalah pertanyaan y
 | Apa itu indeks unik parsial? | Indeks unik dengan syarat, contoh `UNIQUE (siklus_id, hari_ke) WHERE deleted_at IS NULL`. Data yang dihapus lunak tidak ikut memblokir entri baru. |
 | Mengapa stok pakan dan FCR tidak disimpan? | Nilai turunan selalu dihitung dari catatan dasar, jadi tidak bisa basi atau tidak sinkron saat ada entri mundur. |
 | Apa itu soft delete dan mengapa dipakai? | Data ditandai terhapus (`deleted_at`), tidak dibuang. Riwayat tetap ada untuk pembuktian bila ada sengketa dengan inti. |
-| Relasi antar-tabel? | Kandang 1–N Siklus; Siklus 1–N Recording, Sampling, OVK, Panen; Siklus 1–1 Kontrak dan RHPP. User peternak 1–N Kandang dan 1–N ABK. Lihat `docs/ERD.md`. |
+| Relasi antar-tabel? | Kandang 1-N Siklus; Siklus 1-N Recording, Sampling, OVK, Panen; Siklus 1-1 Kontrak dan RHPP. User peternak 1-N Kandang dan 1-N ABK. Lihat `docs/ERD.md`. |
 
 ### D. Autentikasi, otorisasi, keamanan
 | Pertanyaan | Jawaban singkat |
@@ -70,7 +70,7 @@ Untuk mata kuliah Pengembangan Aplikasi Web Lanjut. Bagian 1 adalah pertanyaan y
 ### H. Pengujian
 | Pertanyaan | Jawaban singkat |
 |---|---|
-| Bagaimana pengujiannya? | 460 tes PHPUnit terhadap PostgreSQL sungguhan: unit (rumus), basis data (CHECK, indeks), fitur (alur HTTP), otorisasi, dan tampilan (isi HTML). CI GitHub Actions menjalankannya tiap push. |
+| Bagaimana pengujiannya? | 478 tes PHPUnit terhadap PostgreSQL sungguhan: unit (rumus), basis data (CHECK, indeks), fitur (alur HTTP), otorisasi, dan tampilan (isi HTML). CI GitHub Actions menjalankannya tiap push. |
 | Mengapa tidak SQLite? | Aturan penting ada di PostgreSQL (indeks parsial, CHECK, kolom turunan); SQLite tidak menguji itu. |
 | Apa yang belum diuji? | Uji peramban otomatis, uji beban, dan penayangan Vercel. |
 | Contoh tes yang bermakna? | ABK tidak memuat kata "kontrak" atau harga di halamannya; entri ganda ditolak; periode terkunci memberi 403; contoh PRD menghasilkan FCR 1,652 dan IP 339,2. |
@@ -94,55 +94,55 @@ Siapkan tiga kelemahan yang Anda akui sebelum ditanya: belum diuji ke pengguna n
 
 ## 2. Tur kode 7 perhentian (kalau disuruh buka kode)
 
-Prinsip: jangan membaca baris demi baris. Katakan **apa tujuan berkasnya, satu aturan penting di dalamnya, dan mengapa ditaruh di situ**. Tiap perhentian cukup 30–40 detik.
+Prinsip: jangan membaca baris demi baris. Katakan **apa tujuan berkasnya, satu aturan penting di dalamnya, dan mengapa ditaruh di situ**. Tiap perhentian cukup 30-40 detik.
 
-### Perhentian 1 — Rute: `routes/web.php`
-- Baris 31–44: grup `auth` untuk recording (peternak dan ABK); baris 46 dan seterusnya: grup `['auth', 'peternak']` untuk kontrak, kandang, panen, RHPP.
+### Perhentian 1, Rute: `routes/web.php`
+- Baris 31-44: grup `auth` untuk recording (peternak dan ABK); baris 46 dan seterusnya: grup `['auth', 'peternak']` untuk kontrak, kandang, panen, RHPP.
 - Katakan: "Halaman komersial dikunci middleware `peternak`. Untuk recording, hak akses dijaga Policy karena bergantung pada periode mana yang ditugaskan ke ABK."
 - Alias middleware `peternak` didaftarkan di `bootstrap/app.php` (blok `withMiddleware`, sekitar baris 17).
 - Tunjukkan juga `php artisan route:list` (113 rute).
 
-### Perhentian 2 — Middleware: `app/Http/Middleware/EnsurePeternak.php`
+### Perhentian 2, Middleware: `app/Http/Middleware/EnsurePeternak.php`
 - Satu baris inti: `abort_unless($request->user()?->isPeternak(), 403);`
 - Katakan: "ABK yang mencoba membuka `/performa` atau kontrak langsung mendapat 403."
 
-### Perhentian 3 — Controller tipis: `app/Http/Controllers/RecordingController.php`, `store()` (baris 120)
+### Perhentian 3, Controller tipis: `app/Http/Controllers/RecordingController.php`, `store()` (baris 120)
 Urutan di dalamnya, sebutkan satu per satu:
-1. `Gate::authorize('create', ...)` — boleh mengisi periode ini?
-2. `$request->validated()` — data sudah lolos `RecordingRequest`.
-3. `$siklus->recordings()->create($data)` — simpan lewat relasi.
-4. `catch (RecordingTerkunci ...)` — bila periode terkunci, kembali dengan pesan.
+1. `Gate::authorize('create', ...)`, boleh mengisi periode ini?
+2. `$request->validated()`, data sudah lolos `RecordingRequest`.
+3. `$siklus->recordings()->create($data)`, simpan lewat relasi.
+4. `catch (RecordingTerkunci ...)`, bila periode terkunci, kembali dengan pesan.
 - Katakan: "Controller hanya mengatur alur. Aturan ada di Policy, Request, dan Model."
 
-### Perhentian 4 — Policy: `app/Policies/RecordingHarianPolicy.php`
+### Perhentian 4, Policy: `app/Policies/RecordingHarianPolicy.php`
 - `update()`: boleh bila punya akses, **belum diparaf (R11)**, dan **periode belum terkunci (R12)**.
 - `delete()` hanya peternak; ABK hanya mengisi dan memperbaiki.
 - Bandingkan dengan `KandangPolicy::view` (`$kandang->user_id === $user->id`) untuk menjelaskan isolasi data antar-peternak.
 
-### Perhentian 5 — Model sebagai penjaga terakhir: `app/Models/RecordingHarian.php`, `booted()` (baris 28)
+### Perhentian 5, Model sebagai penjaga terakhir: `app/Models/RecordingHarian.php`, `booted()` (baris 28)
 - Event `saving`, `updating`, `deleting` melempar `RecordingTerkunci` bila periode ditutup atau baris sudah diparaf.
 - Katakan: "Walau seseorang melewati controller, misalnya lewat tinker, model tetap menolak. Aturan dijaga di beberapa lapis: tampilan, Policy, model, dan basis data."
 
-### Perhentian 6 — Rumus murni: `app/Services/PerformanceCalculator.php`
+### Perhentian 6, Rumus murni: `app/Services/PerformanceCalculator.php`
 - `deplesiPersen` (baris 30), `fcr` (41), `abw` (46), `umurPanenRataRata` (56), `indeksPerforma` (77).
 - Katakan: "Kelas ini tidak menyentuh basis data, jadi bisa diuji dengan angka dari PRD." Buka `tests/Unit/PerformanceCalculatorTest.php` dan tunjukkan FCR 1,652, IP 339,2.
 - Rumus IP: (daya hidup × ABW) ÷ (FCR × umur panen) × 100.
 
-### Perhentian 7 — Basis data dan model periode
-- `database/migrations/2026_11_10_000006_create_recording_harian_table.php` baris 37–40: CHECK dan indeks unik parsial `(siklus_id, hari_ke) WHERE deleted_at IS NULL`.
+### Perhentian 7, Basis data dan model periode
+- `database/migrations/2026_11_10_000006_create_recording_harian_table.php` baris 37-40: CHECK dan indeks unik parsial `(siklus_id, hari_ke) WHERE deleted_at IS NULL`.
 - Indeks "satu periode terbuka per kandang" ada di migrasi `2026_11_12_000001_ui3_status_siklus_dan_nilai_bonus`.
-- `app/Models/Siklus.php`: konstanta 7 status (baris 43–56), `TERBUKA` (75) dan `TERTUTUP` (78), relasi `recordings()`, `panen()`, `rhpp()` (baris 194–214).
+- `app/Models/Siklus.php`: konstanta 7 status (baris 43-56), `TERBUKA` (75) dan `TERTUTUP` (78), relasi `recordings()`, `panen()`, `rhpp()` (baris 194-214).
 - Katakan: "Dua aturan terpenting dijaga basis data, jadi tetap benar walau ada bug di aplikasi atau dua permintaan bersamaan."
 
 ### Cadangan bila diminta menunjukkan fitur andalan
-`app/Services/Rekonsiliasi.php`: konstanta `BARIS` (daftar baris yang dibandingkan), `hitung()` baris 50, status `SAMA`/`BERBEDA`/`TIDAK`. Docblock di atas kelas menjelaskan filosofi: selisih = RHPP − peternak, tanpa ambang dan tanpa dampak rupiah.
+`app/Services/Rekonsiliasi.php`: konstanta `BARIS` (daftar baris yang dibandingkan), `hitung()` baris 50, status `SAMA`/`BERBEDA`/`TIDAK`. Docblock di atas kelas menjelaskan filosofi: selisih = RHPP - peternak, tanpa ambang dan tanpa dampak rupiah.
 
 ## 3. Latihan sebelum presentasi
 
-1. Jalankan `php artisan serve`, masuk sebagai peternak, isi satu catatan harian sambil membuka tab Network atau mengikuti kode: route → controller → policy → request → model → redirect.
+1. Jalankan `php artisan serve`, masuk sebagai peternak, isi satu catatan harian sambil membuka tab Network atau mengikuti kode: route -> controller -> policy -> request -> model -> redirect.
 2. Coba tembus aturannya sendiri: buka `/performa` sebagai ABK (403), ubah baris yang sudah diparaf (ditolak), isi hari yang sama dua kali (diarahkan ke entri yang ada).
 3. Latih tur 7 perhentian dengan pengatur waktu; targetnya di bawah 5 menit.
-4. Hafalkan tiga angka: **460 tes**, **7 status**, **FCR 1,652 / IP 339,2** pada contoh 3.000 ekor.
+4. Hafalkan tiga angka: **478 tes**, **7 status**, **FCR 1,652 / IP 339,2** pada contoh 3.000 ekor.
 5. Siapkan jawaban jujur untuk tiga kelemahan di bagian K.
 6. Jalankan `php artisan test --filter=PerformanceCalculatorTest` di depan penguji bila diminta bukti.
 

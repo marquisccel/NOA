@@ -57,7 +57,7 @@
         <div class="relative z-10 flex min-h-screen flex-col">
             @if (config('noa.demo') && in_array($user->email, config('noa.akun_demo'), true))
                 <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-brand px-4 py-2 text-center text-xs font-medium text-white print:hidden" role="note" data-demo-banner>
-                    <span><strong>Mode demo</strong> — data contoh untuk dicoba. Silakan tambah, ubah, atau hapus.</span>
+                    <span><strong>Mode demo</strong>: data contoh untuk dicoba. Silakan tambah, ubah, atau hapus.</span>
                     <span class="flex items-center gap-3">
                         <button type="button" class="font-bold underline" @click="$dispatch('mulai-tur')">Tur panduan</button>
                         <form method="POST" action="{{ route('demo.reset') }}" onsubmit="return confirm('Kembalikan data demo ke keadaan awal? Perubahan Anda akan hilang.')">
@@ -78,7 +78,7 @@
                 </div>
 
                 <div class="flex shrink-0 items-center gap-3">
-                    <button type="button" x-data="tema()" @click="alternatif()" :aria-label="gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'" :aria-pressed="gelap.toString()"
+                    <button type="button" x-data="tema()" @click="alternatif()" aria-label="Ganti tema" :aria-label="gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'" :aria-pressed="gelap.toString()"
                         class="kaca-chip grid size-11 shrink-0 place-items-center rounded-full text-ink-secondary transition hover:text-ink active:scale-95">
                         <x-icon name="moon" class="size-5" x-show="! gelap" />
                         <x-icon name="sun" class="size-5" x-show="gelap" x-cloak />
@@ -100,7 +100,7 @@
                 <div class="min-w-0 flex-1">
                     <p class="truncate font-heading text-lg font-semibold leading-snug">{{ $judul ?? 'NOA' }}</p>
                 </div>
-                <button type="button" x-data="tema()" @click="alternatif()" :aria-label="gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'" class="grid size-11 shrink-0 place-items-center rounded-md text-ink-secondary hover:bg-state-hover">
+                <button type="button" x-data="tema()" @click="alternatif()" aria-label="Ganti tema" :aria-label="gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'" class="grid size-11 shrink-0 place-items-center rounded-md text-ink-secondary hover:bg-state-hover">
                     <x-icon name="moon" class="size-5" x-show="! gelap" />
                     <x-icon name="sun" class="size-5" x-show="gelap" x-cloak />
                 </button>

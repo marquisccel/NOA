@@ -2,7 +2,7 @@
     use App\Support\Format as F;
 
     $selisih = $p['selisih_populasi'];
-    $tanda = $selisih === 0 ? '' : ($selisih > 0 ? '−' : '+');
+    $tanda = $selisih === 0 ? '' : ($selisih > 0 ? '-' : '+');
     $baris = [
         ['Jumlah ayam awal (DOC)', F::angka($p['populasi'], 0).' ekor', false],
         ['Ayam mati (recording)', F::angka($p['mati'], 0).' ekor', false],
@@ -38,7 +38,7 @@
 
         <p class="text-[13px] leading-[19px] text-ink-secondary">
             Selisih biasanya berarti ada ayam mati atau afkir yang belum dicatat, kesalahan hitung panen, atau ayam hilang.
-            NOA tidak menyeimbangkan angka otomatis — selisih tetap terlihat dan ikut tampil saat rekonsiliasi RHPP.
+            NOA tidak menyeimbangkan angka otomatis, selisih tetap terlihat dan ikut tampil saat rekonsiliasi RHPP.
         </p>
         <div class="flex flex-wrap gap-2.5">
             <x-button variant="secondary" :href="route('recording.index', $siklus)">Periksa recording</x-button>

@@ -34,7 +34,7 @@
                     <div class="mt-2 flex min-h-[50px] items-center rounded-md border border-line bg-page px-3.5 text-lg font-semibold">{{ F::angka($tersisa, 0) }}<span class="ml-2 text-base font-normal text-ink-secondary">ekor</span></div>
                     <p class="mt-1.5 text-xs text-ink-muted">Sesuai recording terakhir{{ $hari_terakhir ? ' (hari ke-'.$hari_terakhir.')' : '' }}</p>
                 </div>
-                <x-alert variant="warning"><p class="font-semibold">FCR dan IP ditandai “tidak sebanding”</p><p>Angka tetap dihitung dari data yang ada, tetapi tidak dibandingkan dengan periode normal atau standar.</p></x-alert>
+                <x-alert variant="warning"><p class="font-semibold">FCR dan IP ditandai "tidak sebanding"</p><p>Angka tetap dihitung dari data yang ada, tetapi tidak dibandingkan dengan periode normal atau standar.</p></x-alert>
                 <div class="flex flex-wrap items-center justify-end gap-2.5 border-t border-line-subtle pt-4">
                     <x-button variant="secondary" :href="route('siklus.pengaturan', $siklus)">Batal</x-button>
                     <x-button variant="danger">Hentikan periode</x-button>
@@ -49,7 +49,7 @@
                         ['Deplesi'.($hari_terakhir ? ' s.d. hari ke-'.$hari_terakhir : ''), F::angka($deplesi, 0).' ekor · '.F::angka($deplesi_persen).'%'],
                         ['Populasi tersisa', F::angka($tersisa, 0).' ekor'],
                         ['Pakan terpakai', F::angka($pakan_sak).' sak'],
-                        ['ABW terakhir', $abw_gram === null ? '–' : F::angka($abw_gram, 0).' g (hari ke-'.$abw_hari.')'],
+                        ['ABW terakhir', $abw_gram === null ? '-' : F::angka($abw_gram, 0).' g (hari ke-'.$abw_hari.')'],
                     ] as [$k, $v])
                         <div class="flex justify-between gap-3"><dt class="text-ink-secondary">{{ $k }}</dt><dd class="font-semibold">{{ $v }}</dd></div>
                     @endforeach

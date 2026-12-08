@@ -1,6 +1,6 @@
 @php
     $langkah = [
-        ['Daftarkan kandang', 'Menu Kandang → Tambah Kandang. Isi nama, alamat, kapasitas, dan jenis kandang.'],
+        ['Daftarkan kandang', 'Menu Kandang, lalu Tambah Kandang. Isi nama, alamat, kapasitas, dan jenis kandang.'],
         ['Buka periode baru', 'Di halaman kandang, pilih Buka periode baru. Isi tanggal DOC masuk, jumlah ayam, dan harga dari kontrak. Tabel target harian dari inti boleh dilewati dulu.'],
         ['Catat setiap hari', 'Di tab Recording, isi pakan terpakai, ayam mati, dan ayam afkir. Cukup tiga isian dan kurang dari satu menit. ABK Anda juga bisa mengisinya dari akun sendiri.'],
         ['Timbang sampel dan catat obat/vaksin', 'Sekitar seminggu sekali timbang sampel ayam (tab Sampling). Setiap kali memberi obat atau vaksin, catat di tab OVK.'],
@@ -28,7 +28,7 @@
                     </li>
                 @endforeach
             </ol>
-            <p class="text-[13px] text-ink-secondary">Di setiap periode, kartu <strong>“Langkah berikutnya”</strong> di halaman Ringkasan menunjukkan apa yang sebaiknya dilakukan sekarang.</p>
+            <p class="text-[13px] text-ink-secondary">Di setiap periode, kartu <strong>"Langkah berikutnya"</strong> di halaman Ringkasan menunjukkan apa yang sebaiknya dilakukan sekarang.</p>
         </section>
 
         <section aria-labelledby="istilah" class="space-y-3">
@@ -36,7 +36,7 @@
             <dl class="divide-y divide-line-subtle overflow-hidden kartu">
                 @foreach ($istilah as $kunci => [$nama, $lengkap, $arti, $baca])
                     <div id="{{ $kunci }}" class="scroll-mt-24 space-y-1 px-5 py-4 target:bg-tint">
-                        <dt class="text-sm font-bold">{{ $nama }} <span class="font-normal text-ink-secondary">— {{ $lengkap }}</span></dt>
+                        <dt class="text-sm font-bold">{{ $nama }} <span class="font-normal text-ink-secondary">({{ $lengkap }})</span></dt>
                         <dd class="text-[13px] leading-[19px] text-ink-secondary">{{ $arti }}@if ($baca) <span class="block text-ink">{{ $baca }}</span>@endif</dd>
                     </div>
                 @endforeach

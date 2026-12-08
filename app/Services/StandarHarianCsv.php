@@ -92,7 +92,7 @@ class StandarHarianCsv
                     continue;
                 }
                 if (! is_numeric($nilai) || (float) $nilai < 0) {
-                    $errors[] = "Baris {$nomor}: {$kolom} berisi “{$nilai}” — harus angka.";
+                    $errors[] = "Baris {$nomor}: {$kolom} berisi '{$nilai}', harus angka.";
                     $salah = true;
 
                     continue;

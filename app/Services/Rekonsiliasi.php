@@ -165,7 +165,7 @@ class Rekonsiliasi
     private function hanyaRhpp(null|int|float|string $nilai): array
     {
         return [
-            'peternak' => '– (tidak dihitung NOA)',
+            'peternak' => '- (tidak dihitung NOA)',
             'rhpp' => $nilai === null ? null : 'Rp '.F::angka((float) $nilai, 0),
             'selisih' => null,
             'status' => self::TIDAK,
@@ -192,7 +192,7 @@ class Rekonsiliasi
 
     private function tanda(float|int $n): string
     {
-        return $n < 0 ? '−' : '+';
+        return $n < 0 ? '-' : '+';
     }
 
     private function tandaAngka(float $d, int $desimal, string $satuan, bool $ringkas): string

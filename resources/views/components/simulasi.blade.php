@@ -48,17 +48,17 @@
         <dl class="grid gap-3 sm:grid-cols-3" aria-live="polite">
             <div class="rounded-md border border-line-subtle p-3.5">
                 <dt class="text-xs text-ink-secondary">Pakan yang dihemat</dt>
-                <dd class="font-heading text-lg font-semibold" :class="hematPakanKg < 0 ? 'text-danger-text' : ''" x-text="(hematPakanKg >= 0 ? '+' : '−') + kg(Math.abs(hematPakanKg))"></dd>
-                <dd class="text-xs text-ink-muted" x-text="(hematRp >= 0 ? '≈ +' : '≈ −') + rp(Math.abs(hematRp))"></dd>
+                <dd class="font-heading text-lg font-semibold" :class="hematPakanKg < 0 ? 'text-danger-text' : ''" x-text="(hematPakanKg >= 0 ? '+' : '-') + kg(Math.abs(hematPakanKg))"></dd>
+                <dd class="text-xs text-ink-muted" x-text="(hematRp >= 0 ? 'sekitar +' : 'sekitar -') + rp(Math.abs(hematRp))"></dd>
             </div>
             <div class="rounded-md border border-line-subtle p-3.5">
                 <dt class="text-xs text-ink-secondary">Ayam tambahan terjual</dt>
-                <dd class="font-heading text-lg font-semibold" :class="ayamTambah < 0 ? 'text-danger-text' : ''" x-text="(ayamTambah >= 0 ? '+' : '−') + Math.round(Math.abs(ayamTambah)).toLocaleString('id-ID') + ' ekor'"></dd>
-                <dd class="text-xs text-ink-muted" x-text="(tambahRp >= 0 ? '≈ +' : '≈ −') + rp(Math.abs(tambahRp))"></dd>
+                <dd class="font-heading text-lg font-semibold" :class="ayamTambah < 0 ? 'text-danger-text' : ''" x-text="(ayamTambah >= 0 ? '+' : '-') + Math.round(Math.abs(ayamTambah)).toLocaleString('id-ID') + ' ekor'"></dd>
+                <dd class="text-xs text-ink-muted" x-text="(tambahRp >= 0 ? 'sekitar +' : 'sekitar -') + rp(Math.abs(tambahRp))"></dd>
             </div>
             <div class="rounded-md border border-brand-border bg-tint p-3.5">
                 <dt class="text-xs text-ink-secondary">Perkiraan selisih</dt>
-                <dd class="font-heading text-lg font-semibold" :class="total < 0 ? 'text-danger-text' : 'text-ink-brand'" x-text="(total >= 0 ? '+' : '−') + rp(Math.abs(total))"></dd>
+                <dd class="font-heading text-lg font-semibold" :class="total < 0 ? 'text-danger-text' : 'text-ink-brand'" x-text="(total >= 0 ? '+' : '-') + rp(Math.abs(total))"></dd>
                 <dd class="text-xs text-ink-muted">dari satu periode</dd>
             </div>
         </dl>

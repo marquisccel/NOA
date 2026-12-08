@@ -46,7 +46,7 @@
                     <div>
                         <x-input-label for="umur_tampil" value="Umur panen" />
                         <div class="mt-2 flex min-h-[50px] items-center rounded-md border border-line bg-page px-3.5 text-lg font-semibold">
-                            <span x-text="umur ?? '–'"></span><span class="ml-2 text-base font-normal text-ink-secondary">hari</span>
+                            <span x-text="umur ?? '-'"></span><span class="ml-2 text-base font-normal text-ink-secondary">hari</span>
                         </div>
                         <p class="mt-1.5 text-xs text-ink-muted">Dihitung dari DOC masuk</p>
                     </div>
@@ -90,7 +90,7 @@
                 <dl class="space-y-3 text-sm">
                     <div class="rounded-md border border-line-subtle p-3.5">
                         <dt class="text-xs text-ink-secondary">ABW tahap ini</dt>
-                        <dd class="font-heading text-2xl font-semibold"><span x-text="abw === null ? '–' : fmt(abw, 3) + ' kg'">–</span></dd>
+                        <dd class="font-heading text-2xl font-semibold"><span x-text="abw === null ? '-' : fmt(abw, 3) + ' kg'">-</span></dd>
                         <dd class="text-xs text-ink-muted"><span x-text="fmt(num(tonase)) + ' kg ÷ ' + fmt(num(ekor)) + ' ekor'"></span></dd>
                     </div>
                     <div class="rounded-md border border-line-subtle p-3.5">

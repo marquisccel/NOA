@@ -2,7 +2,7 @@
     use App\Support\Format as F;
 
     $hasil = $hasilId ? collect($baris)->first(fn ($b) => $b['sampling']->id === $hasilId) : null;
-    $tanda = fn ($n, $d = 1) => $n === null ? '–' : ($n >= 0 ? '+' : '−').F::angka(abs($n), $d);
+    $tanda = fn ($n, $d = 1) => $n === null ? '-' : ($n >= 0 ? '+' : '-').F::angka(abs($n), $d);
 @endphp
 
 <x-app-layout title="Sampling bobot" :siklus="$siklus"
@@ -63,10 +63,10 @@
                                 <td class="text-right {{ $b['representatif'] ? '' : 'font-semibold text-warning-text' }}">{{ F::angka($b['persen_populasi']) }}%</td>
                                 <td class="text-right">{{ F::angka($s->total_bobot_kg, 1) }} kg</td>
                                 <td class="text-right font-semibold">{{ F::angka($b['abw_gram'], 0) }} g</td>
-                                <td class="text-right text-ink-secondary">{{ $b['std_gram'] === null ? '–' : F::angka($b['std_gram'], 0).' g' }}</td>
-                                <td class="text-right font-semibold {{ $b['selisih_std_persen'] === null ? '' : ($b['selisih_std_persen'] >= 0 ? 'text-success-text' : 'text-warning-text') }}">{{ $b['selisih_std_persen'] === null ? '–' : $tanda($b['selisih_std_persen']).'%' }}</td>
-                                <td class="text-right">{{ $b['adg_gram'] === null ? '–' : F::angka($b['adg_gram'], 0).' g/hari' }}</td>
-                                <td>@if (! $b['representatif'])<x-badge variant="warning">Kurang representatif</x-badge>@else<span class="text-ink-muted">–</span>@endif</td>
+                                <td class="text-right text-ink-secondary">{{ $b['std_gram'] === null ? '-' : F::angka($b['std_gram'], 0).' g' }}</td>
+                                <td class="text-right font-semibold {{ $b['selisih_std_persen'] === null ? '' : ($b['selisih_std_persen'] >= 0 ? 'text-success-text' : 'text-warning-text') }}">{{ $b['selisih_std_persen'] === null ? '-' : $tanda($b['selisih_std_persen']).'%' }}</td>
+                                <td class="text-right">{{ $b['adg_gram'] === null ? '-' : F::angka($b['adg_gram'], 0).' g/hari' }}</td>
+                                <td>@if (! $b['representatif'])<x-badge variant="warning">Kurang representatif</x-badge>@else<span class="text-ink-muted">-</span>@endif</td>
                                 @if ($bisaCatat)
                                     <td><a href="{{ route('sampling.edit', $s) }}" class="inline-flex min-h-11 items-center font-semibold text-ink-brand hover:underline">Ubah</a></td>
                                 @endif

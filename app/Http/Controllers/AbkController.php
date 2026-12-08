@@ -73,7 +73,7 @@ class AbkController extends Controller
 
         $abk->load('siklusDitugaskan.kandang');
 
-        return redirect()->route('abk.index')->with('status', "Akun ABK “{$abk->name}” berhasil dibuat".$this->tugasTeks($abk).'.');
+        return redirect()->route('abk.index')->with('status', "Akun ABK '{$abk->name}' berhasil dibuat".$this->tugasTeks($abk).'.');
     }
 
     public function edit(Request $request, User $abk): View
@@ -96,7 +96,7 @@ class AbkController extends Controller
         // Select siklus yang dinonaktifkan tidak terkirim: berarti penugasan dicabut.
         $abk->forceFill(['name' => $data['name'], 'email' => $data['email'], 'siklus_id' => $data['siklus_id'] ?? null])->save();
 
-        return redirect()->route('abk.index')->with('status', "Perubahan akun ABK “{$abk->name}” berhasil disimpan.");
+        return redirect()->route('abk.index')->with('status', "Perubahan akun ABK '{$abk->name}' berhasil disimpan.");
     }
 
     /** Atur ulang kata sandi: dibuatkan sandi acak yang ditampilkan sekali agar peternak membagikannya langsung. */
@@ -122,8 +122,8 @@ class AbkController extends Controller
         $abk->forceFill($aktifkan ? ['aktif' => true] : ['aktif' => false, 'siklus_id' => null, 'remember_token' => Str::random(60)])->save();
 
         return redirect()->route('abk.index')->with('status', $aktifkan
-            ? "Akun ABK “{$abk->name}” diaktifkan. Tugaskan ke periode agar bisa mencatat."
-            : "Akun ABK “{$abk->name}” dinonaktifkan. Riwayat recording yang sudah dicatat tetap tersimpan.");
+            ? "Akun ABK '{$abk->name}' diaktifkan. Tugaskan ke periode agar bisa mencatat."
+            : "Akun ABK '{$abk->name}' dinonaktifkan. Riwayat recording yang sudah dicatat tetap tersimpan.");
     }
 
     /** Siklus yang boleh ditugaskan: berjalan, milik kandang peternak ini (atau yang sedang ditugaskan padanya). */

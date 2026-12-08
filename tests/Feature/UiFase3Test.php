@@ -225,7 +225,7 @@ class UiFase3Test extends TestCase
         $this->actingAs($this->peternak)->post(route('siklus.baru.standar', $this->kandang), ['file' => UploadedFile::fake()->createWithContent('rusak.csv', $isi)]);
 
         $this->actingAs($this->peternak)->get(route('siklus.baru.langkah', [$this->kandang, 4]))
-            ->assertSee('Baris 3: bobot_std_gram berisi “1l7” — harus angka.')->assertSee('Baris 4: feed_intake_std_gram kosong.')->assertSee('2 masalah');
+            ->assertSee("Baris 3: bobot_std_gram berisi '1l7', harus angka.")->assertSee('Baris 4: feed_intake_std_gram kosong.')->assertSee('2 masalah');
 
         $this->actingAs($this->peternak)->post(route('siklus.baru.simpan', [$this->kandang, 4]))->assertSessionHasErrors('file');
         $this->actingAs($this->peternak)->get(route('siklus.baru.langkah', [$this->kandang, 5]))->assertRedirect(route('siklus.baru.langkah', [$this->kandang, 4]));
@@ -239,7 +239,7 @@ class UiFase3Test extends TestCase
 
         $this->actingAs($this->peternak)->post(route('siklus.baru.simpan', [$this->kandang, 4]))->assertSessionHasErrors('file');
         $this->actingAs($this->peternak)->post(route('siklus.baru.lewati', $this->kandang))->assertRedirect(route('siklus.baru.langkah', [$this->kandang, 5]));
-        $this->actingAs($this->peternak)->get(route('siklus.baru.langkah', [$this->kandang, 5]))->assertSee('Belum ada — dilewati')->assertSee('Kolom standar tampil “–” sampai diunggah');
+        $this->actingAs($this->peternak)->get(route('siklus.baru.langkah', [$this->kandang, 5]))->assertSee('Belum ada, dilewati')->assertSee('Kolom standar tampil "-" sampai diunggah');
     }
 
     public function test_konfirmasi_menampilkan_ringkasan_dengan_tautan_ubah(): void

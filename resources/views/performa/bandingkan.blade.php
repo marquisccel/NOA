@@ -35,14 +35,14 @@
                 <div>
                     <label for="a" class="block text-sm font-semibold">Periode pertama</label>
                     <select id="a" name="a" class="mt-1.5 {{ $kelas }}">
-                        <option value="">Pilih periode…</option>
+                        <option value="">Pilih periode...</option>
                         @foreach ($pilihan as $s)<option value="{{ $s->id }}" @selected($idA === $s->id)>{{ $nama($s) }}</option>@endforeach
                     </select>
                 </div>
                 <div>
                     <label for="b" class="block text-sm font-semibold">Periode kedua</label>
                     <select id="b" name="b" class="mt-1.5 {{ $kelas }}">
-                        <option value="">Pilih periode…</option>
+                        <option value="">Pilih periode...</option>
                         @foreach ($pilihan as $s)<option value="{{ $s->id }}" @selected($idB === $s->id)>{{ $nama($s) }}</option>@endforeach
                     </select>
                 </div>
@@ -75,10 +75,10 @@
                                 @endphp
                                 <tr>
                                     <th scope="row">@if ($istilah)<x-istilah :k="$istilah">{{ $label }}</x-istilah>@else{{ $label }}@endif</th>
-                                    <td class="{{ $pemenang === 'a' ? 'font-bold text-success-text' : '' }}">{{ $va === null ? '–' : $fmt($va) }}</td>
-                                    <td class="{{ $pemenang === 'b' ? 'font-bold text-success-text' : '' }}">{{ $vb === null ? '–' : $fmt($vb) }}</td>
+                                    <td class="{{ $pemenang === 'a' ? 'font-bold text-success-text' : '' }}">{{ $va === null ? '-' : $fmt($va) }}</td>
+                                    <td class="{{ $pemenang === 'b' ? 'font-bold text-success-text' : '' }}">{{ $vb === null ? '-' : $fmt($vb) }}</td>
                                     <td>
-                                        @if ($pemenang)<x-badge variant="success">{{ $pemenang === 'a' ? 'Periode pertama' : 'Periode kedua' }}</x-badge>@else<span class="text-ink-muted">–</span>@endif
+                                        @if ($pemenang)<x-badge variant="success">{{ $pemenang === 'a' ? 'Periode pertama' : 'Periode kedua' }}</x-badge>@else<span class="text-ink-muted">-</span>@endif
                                     </td>
                                 </tr>
                             @endforeach

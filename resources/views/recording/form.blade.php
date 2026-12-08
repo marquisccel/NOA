@@ -132,7 +132,7 @@
                     </summary>
                     <div class="space-y-5 border-t border-line-subtle p-4">
                         @unless ($peternak)
-                            <p class="text-xs text-ink-secondary">Detail opsional untuk ABK: pakan masuk, sisa pakan, sebab afkir, bobot, suhu, penanda OVK — tanpa biaya.</p>
+                            <p class="text-xs text-ink-secondary">Detail opsional untuk ABK: pakan masuk, sisa pakan, sebab afkir, bobot, suhu, penanda OVK, tanpa biaya.</p>
                         @endunless
                         <x-input-satuan name="pakan_masuk_sak" label="Pakan masuk" satuan="sak" step="0.01" min="0" inputmode="decimal" :value="$recording->pakan_masuk_sak" x-model="masuk"
                             hint="Isi pada hari pengiriman pakan dari inti." />
@@ -147,7 +147,7 @@
                         @if ($target)
                             <p class="-mt-2 text-xs text-ink-muted">
                                 Target umur ini:
-                                @if ($target->suhu_min !== null && $target->suhu_maks !== null){{ F::angka($target->suhu_min, 1) }}–{{ F::angka($target->suhu_maks, 1) }} °C @endif
+                                @if ($target->suhu_min !== null && $target->suhu_maks !== null){{ F::angka($target->suhu_min, 1) }}-{{ F::angka($target->suhu_maks, 1) }} °C @endif
                                 @if ($target->frekuensi_pakan)· pakan {{ $target->frekuensi_pakan }}x/hari @endif
                             </p>
                         @endif

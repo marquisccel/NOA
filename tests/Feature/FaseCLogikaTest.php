@@ -12,7 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
-/** Fase C: rumus transparan, kalkulator "bagaimana kalau", dan input cepat (samakan kemarin, tombol +/−, isi banyak hari). */
+/** Fase C: rumus transparan, kalkulator "bagaimana kalau", dan input cepat (samakan kemarin, tombol +/-, isi banyak hari). */
 class FaseCLogikaTest extends TestCase
 {
     use RefreshDatabase;

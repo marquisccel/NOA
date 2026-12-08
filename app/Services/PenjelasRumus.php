@@ -36,7 +36,7 @@ class PenjelasRumus
                 'rumus' => '(ayam mati + ayam afkir) ÷ jumlah ayam awal × 100',
                 'angka' => '('.F::angka($p['mati'], 0).' + '.F::angka($p['afkir'], 0).') ÷ '.F::angka($p['populasi'], 0).' × 100',
                 'hasil' => F::angka($p['deplesi_persen']).'%',
-                'catatan' => 'Daya hidup = 100% − deplesi = '.F::angka($daya).'%. Makin kecil deplesi makin baik.',
+                'catatan' => 'Daya hidup = 100% - deplesi = '.F::angka($daya).'%. Makin kecil deplesi makin baik.',
             ],
             [
                 'kunci' => 'abw',
@@ -50,7 +50,7 @@ class PenjelasRumus
                 'kunci' => 'fcr',
                 'judul' => 'Konversi pakan (FCR)',
                 'rumus' => 'pakan yang terpakai (kg) ÷ total berat panen (kg)',
-                'angka' => '('.F::angka($p['pakan_terpakai_sak']).' sak × '.F::angka($bobotSak, 0).' kg'.($p['pakan_retur_sak'] > 0 ? ' − '.F::angka($p['pakan_retur_sak']).' sak retur' : '').') = '
+                'angka' => '('.F::angka($p['pakan_terpakai_sak']).' sak × '.F::angka($bobotSak, 0).' kg'.($p['pakan_retur_sak'] > 0 ? ' - '.F::angka($p['pakan_retur_sak']).' sak retur' : '').') = '
                     .F::angka($p['pakan_bersih_kg'], 0).' kg ÷ '.F::angka($p['total_tonase'], 0).' kg',
                 'hasil' => F::angka($p['fcr'], 3),
                 'catatan' => 'Artinya '.F::angka($p['fcr'], 2).' kg pakan menjadi 1 kg ayam. Makin kecil makin hemat.',

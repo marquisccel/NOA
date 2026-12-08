@@ -3,7 +3,7 @@
 
     $nomor = \App\Models\Siklus::nomorMap([$siklus->kandang_id])[$siklus->id] ?? 1;
     $kunci = $siklus->isTerkunci();
-    $rp = fn ($n, $satuan) => $n === null ? '–' : 'Rp '.F::angka($n, 0).' / '.$satuan;
+    $rp = fn ($n, $satuan) => $n === null ? '-' : 'Rp '.F::angka($n, 0).' / '.$satuan;
     $bonus = ['fcr' => 'Bonus FCR', 'deplesi' => 'Bonus deplesi', 'ip' => 'Bonus IP', 'harga_pasar' => 'Bonus harga pasar'];
 @endphp
 
@@ -33,8 +33,8 @@
                     <dl class="mt-3 grid gap-x-6 gap-y-3 text-[13px] sm:grid-cols-2">
                         <div><dt class="text-ink-muted">DOC masuk</dt><dd class="mt-0.5 font-semibold">{{ $siklus->tanggal_masuk->translatedFormat('j M Y') }}</dd></div>
                         <div><dt class="text-ink-muted">Jumlah ayam awal</dt><dd class="mt-0.5 font-semibold">{{ F::angka($siklus->populasi, 0) }} ekor</dd></div>
-                        <div><dt class="text-ink-muted">Strain · pakan</dt><dd class="mt-0.5 font-semibold">{{ $siklus->strain_doc ?: '–' }} · {{ $siklus->jenis_pakan ?: '–' }}</dd></div>
-                        <div><dt class="text-ink-muted">PPL · inti</dt><dd class="mt-0.5 font-semibold">{{ $siklus->nama_ppl ?: '–' }} · {{ $siklus->nama_inti ?: '–' }}</dd></div>
+                        <div><dt class="text-ink-muted">Strain · pakan</dt><dd class="mt-0.5 font-semibold">{{ $siklus->strain_doc ?: '-' }} · {{ $siklus->jenis_pakan ?: '-' }}</dd></div>
+                        <div><dt class="text-ink-muted">PPL · inti</dt><dd class="mt-0.5 font-semibold">{{ $siklus->nama_ppl ?: '-' }} · {{ $siklus->nama_inti ?: '-' }}</dd></div>
                         <div><dt class="text-ink-muted">Bobot per sak</dt><dd class="mt-0.5 font-semibold">{{ rtrim(rtrim(number_format((float) $siklus->bobot_sak_kg, 2, ',', '.'), '0'), ',') }} kg</dd></div>
                     </dl>
                 </section>
@@ -52,7 +52,7 @@
                     <dl class="mt-3 grid gap-x-6 gap-y-3 text-[13px] sm:grid-cols-2">
                         <div><dt class="text-ink-muted">Harga DOC</dt><dd class="mt-0.5 font-semibold">{{ $rp($kontrak?->harga_doc, 'ekor') }}</dd></div>
                         <div><dt class="text-ink-muted">Harga pakan</dt><dd class="mt-0.5 font-semibold">{{ $rp($kontrak?->harga_pakan_sak, 'sak') }}</dd></div>
-                        <div><dt class="text-ink-muted">Harga OVK</dt><dd class="mt-0.5 font-semibold">{{ $kontrak?->harga_ovk === null ? '–' : 'Rp '.F::angka($kontrak->harga_ovk, 0) }}</dd></div>
+                        <div><dt class="text-ink-muted">Harga OVK</dt><dd class="mt-0.5 font-semibold">{{ $kontrak?->harga_ovk === null ? '-' : 'Rp '.F::angka($kontrak->harga_ovk, 0) }}</dd></div>
                         <div><dt class="text-ink-muted">Kontrak ayam</dt><dd class="mt-0.5 font-semibold">{{ $rp($kontrak?->harga_kontrak_ayam, 'kg') }}</dd></div>
                     </dl>
                 </section>
@@ -84,10 +84,10 @@
                     </div>
                     <dl class="mt-3 grid gap-x-6 gap-y-3 text-[13px] sm:grid-cols-2">
                         @if ($standar->isEmpty())
-                            <div class="sm:col-span-2"><dt class="text-ink-muted">Tabel standar</dt><dd class="mt-0.5 font-semibold">Belum diunggah — kolom standar tampil “–”</dd></div>
+                            <div class="sm:col-span-2"><dt class="text-ink-muted">Tabel standar</dt><dd class="mt-0.5 font-semibold">Belum diunggah, kolom standar tampil "-"</dd></div>
                         @else
-                            <div><dt class="text-ink-muted">Isi</dt><dd class="mt-0.5 font-semibold">{{ $standar->count() }} baris · hari {{ $standar->min('hari_ke') }}–{{ $standar->max('hari_ke') }}</dd></div>
-                            <div><dt class="text-ink-muted">Diunggah</dt><dd class="mt-0.5 font-semibold">{{ $standar->first()->created_at?->translatedFormat('j M Y') ?? '–' }}</dd></div>
+                            <div><dt class="text-ink-muted">Isi</dt><dd class="mt-0.5 font-semibold">{{ $standar->count() }} baris · hari {{ $standar->min('hari_ke') }}-{{ $standar->max('hari_ke') }}</dd></div>
+                            <div><dt class="text-ink-muted">Diunggah</dt><dd class="mt-0.5 font-semibold">{{ $standar->first()->created_at?->translatedFormat('j M Y') ?? '-' }}</dd></div>
                         @endif
                         <div class="sm:col-span-2 border-t border-line-subtle pt-3">
                             <dt class="text-ink-muted">Parameter umur · jadwal vaksin</dt>

@@ -80,7 +80,7 @@ class UiFase4Test extends TestCase
 
         $this->actingAs($this->peternak)->get(route('recording.index', $this->siklus))->assertOk()
             ->assertSee('Recording harian')->assertSeeInOrder(['Pakan std', 'Pakan akt.', 'Ayam mati', 'Ayam afkir', 'Depl. std', 'Depl. akt.', 'Stok pakan', 'Paraf PPL', 'Aksi'])
-            ->assertSee('Hari ini')->assertSee('Belum diisi')->assertSee('↑40')->assertSee('Isi recording hari ini')
+            ->assertSee('Hari ini')->assertSee('Belum diisi')->assertSee('+40')->assertSee('Isi recording hari ini')
             ->assertSee('Hari ke-2 (7 Nov 2026) belum diisi')->assertSee('Entri mundur diizinkan');
     }
 

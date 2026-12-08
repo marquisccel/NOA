@@ -46,13 +46,13 @@
                 <p class="text-xs text-ink-muted">Re-chick-in = tanggal DOC berikutnya masuk ke {{ $siklus->kandang->nama_farm }}. Kandang dapat membuka periode baru setelah periode ini ditutup.</p>
 
                 @if ($tanpaRhpp)
-                    <x-alert variant="info"><p class="font-semibold">Rekonsiliasi tercatat kosong</p><p>Kolom RHPP dan selisih tetap “–”. Status menjadi Ditutup tanpa RHPP; data dikunci.</p></x-alert>
+                    <x-alert variant="info"><p class="font-semibold">Rekonsiliasi tercatat kosong</p><p>Kolom RHPP dan selisih tetap "-". Status menjadi Ditutup tanpa RHPP; data dikunci.</p></x-alert>
                 @else
                     <ul class="space-y-2 text-[13px]">
                         <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-success-text" /> Panen ditandai selesai{{ $panenTerakhir ? ' ('.\Illuminate\Support\Carbon::parse($panenTerakhir)->translatedFormat('j M Y').')' : '' }}</li>
                         <li class="flex items-center gap-2">
                             @if ($rhpp)<x-icon name="check" class="size-4 text-success-text" /> RHPP diinput ({{ $rhpp->tanggal_terbit->translatedFormat('j M Y') }})
-                            @else<x-icon name="info" class="size-4 text-warning" /> RHPP belum diinput — <a href="{{ route('rhpp.form', $siklus) }}" class="font-semibold text-ink-brand underline">input RHPP</a>@endif
+                            @else<x-icon name="info" class="size-4 text-warning" /> RHPP belum diinput, <a href="{{ route('rhpp.form', $siklus) }}" class="font-semibold text-ink-brand underline">input RHPP</a>@endif
                         </li>
                         <li class="flex items-center gap-2"><x-icon name="{{ $rhpp ? 'check' : 'minus' }}" class="size-4 {{ $rhpp ? 'text-success-text' : 'text-ink-muted' }}" /> Rekonsiliasi ditinjau</li>
                         @if ($p['selisih_populasi'] !== 0)<li class="flex items-center gap-2"><x-icon name="info" class="size-4 text-info" /> Selisih jumlah ayam {{ F::angka(abs($p['selisih_populasi']), 0) }} ekor tetap tercatat</li>@endif

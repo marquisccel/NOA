@@ -9,7 +9,7 @@
             return 'Tanpa pembanding';
         }
 
-        return 'Sebelumnya: '.($sb[$kunci] === null ? '–' : F::angka($sb[$kunci], $d).$akhiran);
+        return 'Sebelumnya: '.($sb[$kunci] === null ? '-' : F::angka($sb[$kunci], $d).$akhiran);
     };
 @endphp
 
@@ -57,7 +57,7 @@
                     <x-kpi label="FCR" istilah="fcr" :spark="$seri['fcr']" :naik-bagus="false" :value="F::angka($performa['fcr'], 3)" :caption="$banding('fcr').' · makin kecil makin baik'" />
                     <x-kpi label="IP rata-rata" istilah="ip" :spark="$seri['ip']" :value="F::angka($performa['ip'], 0)" :caption="$banding('ip', 0).' · makin besar makin baik'" />
                     <x-kpi label="Deplesi" istilah="deplesi" :spark="$seri['deplesi']" :naik-bagus="false" :value="F::angka($performa['deplesi_persen']).'%'" :caption="$banding('deplesi_persen', 2, '%')" />
-                    <x-kpi label="Biaya per kg" :value="$performa['biaya_per_kg'] === null ? '–' : 'Rp '.F::angka($performa['biaya_per_kg'], 0)" :caption="$performa['biaya_per_kg'] === null ? 'Harga kontrak belum lengkap' : $banding('biaya_per_kg', 0)" />
+                    <x-kpi label="Biaya per kg" :value="$performa['biaya_per_kg'] === null ? '-' : 'Rp '.F::angka($performa['biaya_per_kg'], 0)" :caption="$performa['biaya_per_kg'] === null ? 'Harga kontrak belum lengkap' : $banding('biaya_per_kg', 0)" />
                 </div>
             </section>
 

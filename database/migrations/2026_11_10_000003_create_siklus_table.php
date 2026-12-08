@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('nama_inti')->nullable();
             $table->date('tanggal_panen')->nullable();
             $table->date('tanggal_rechick')->nullable();
-            // berjalan | selesai | dihentikan — daftar nilai di App\Models\Siklus, bukan enum.
+            // berjalan | selesai | dihentikan, daftar nilai di App\Models\Siklus, bukan enum.
             $table->string('status', 20)->default('berjalan');
             $table->timestamps();
             $table->softDeletes();

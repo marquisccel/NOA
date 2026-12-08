@@ -89,7 +89,7 @@
                     </div>
                     <div class="rounded-md border border-line-subtle p-3.5">
                         <dt class="text-xs text-ink-secondary">Biaya per ekor awal</dt>
-                        <dd class="font-heading text-xl font-semibold">{{ $ringkas['per_ekor'] === null ? '–' : 'Rp '.F::angka($ringkas['per_ekor'], 0).' / ekor' }}</dd>
+                        <dd class="font-heading text-xl font-semibold">{{ $ringkas['per_ekor'] === null ? '-' : 'Rp '.F::angka($ringkas['per_ekor'], 0).' / ekor' }}</dd>
                     </div>
                 </dl>
             </aside>

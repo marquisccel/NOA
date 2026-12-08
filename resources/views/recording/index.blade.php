@@ -4,8 +4,8 @@
     $peternak = auth()->user()->isPeternak();
     $ppl = $siklus->nama_ppl ?: 'PPL';
     $jumlahKosong = collect($daftar)->where('jenis', 'kosong')->where('hari_ke', '<', $hariIni)->count() + (collect($daftar)->contains(fn ($d) => $d['jenis'] === 'kosong' && $d['hari_ke'] === $hariIni) ? 1 : 0);
-    $angka = fn ($n, $d = 1) => $n === null ? '–' : F::angka($n, $d);
-    $persen = fn ($n) => $n === null ? '–' : F::angka($n, 2).'%';
+    $angka = fn ($n, $d = 1) => $n === null ? '-' : F::angka($n, $d);
+    $persen = fn ($n) => $n === null ? '-' : F::angka($n, 2).'%';
     $terparaf = collect($daftar)->where('jenis', 'hari')->filter(fn ($d) => $d['baris']['recording']->diparaf_ppl);
 @endphp
 
@@ -24,7 +24,7 @@
 
         @if (empty($daftar))
             <x-empty-state icon="clipboard-list" title="Belum ada recording"
-                text="Recording hari ke-1 ({{ $siklus->tanggal_masuk->translatedFormat('j M Y') }}) dapat diisi mulai {{ $siklus->tanggal_masuk->isFuture() ? 'tanggal itu' : 'hari ini' }}. Isi pakan terpakai, ayam mati, dan ayam afkir — selesai kurang dari satu menit.">
+                text="Recording hari ke-1 ({{ $siklus->tanggal_masuk->translatedFormat('j M Y') }}) dapat diisi mulai {{ $siklus->tanggal_masuk->isFuture() ? 'tanggal itu' : 'hari ini' }}. Isi pakan terpakai, ayam mati, dan ayam afkir, selesai kurang dari satu menit.">
                 @if ($bisaIsi)<x-button :href="route('recording.create', $siklus)">Isi recording hari ke-1</x-button>@endif
             </x-empty-state>
         @else
@@ -86,9 +86,9 @@
                                     <th scope="row">{{ $d['hari_ke'] }}</th>
                                     <td class="whitespace-nowrap">{{ $d['tanggal']->translatedFormat('j M') }}</td>
                                     <td class="text-right text-ink-secondary">{{ $angka($stdHari[$d['hari_ke']] ?? null) }}</td>
-                                    <td class="text-right text-ink-muted">–</td><td class="text-right text-ink-muted">–</td><td class="text-right text-ink-muted">–</td>
+                                    <td class="text-right text-ink-muted">-</td><td class="text-right text-ink-muted">-</td><td class="text-right text-ink-muted">-</td>
                                     <td class="text-right text-ink-secondary">{{ $persen($stdPersen[$d['hari_ke']] ?? null) }}</td>
-                                    <td class="text-right text-ink-muted">–</td><td class="text-right text-ink-muted">–</td>
+                                    <td class="text-right text-ink-muted">-</td><td class="text-right text-ink-muted">-</td>
                                     <td>
                                         @if ($hariIniBaris)<x-badge variant="info">Hari ini</x-badge>
                                         @else<x-badge variant="warning">Belum diisi</x-badge>@endif
@@ -118,7 +118,7 @@
                                     <td class="text-right font-semibold {{ $deplDiAtas ? 'text-warning-text' : '' }}">{{ F::angka($b['deplesi_kum_persen']) }}%@if ($deplDiAtas)<span class="sr-only"> (di atas standar)</span>@endif</td>
                                     <td class="text-right font-semibold {{ $b['stok_sak'] < 0 ? 'text-danger-text' : '' }}">
                                         {{ F::angka($b['stok_sak']) }}
-                                        @if ($b['pakan_masuk_sak'] > 0)<span class="ml-1 text-xs font-semibold text-success-text">↑{{ F::angka($b['pakan_masuk_sak'], 0) }}</span>@endif
+                                        @if ($b['pakan_masuk_sak'] > 0)<span class="ml-1 text-xs font-semibold text-success-text">+{{ F::angka($b['pakan_masuk_sak'], 0) }}</span>@endif
                                         @if ($b['stok_sak'] < 0)<span class="block text-xs font-medium">Stok negatif</span>@endif
                                     </td>
                                     <td>
@@ -156,7 +156,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="text-xs text-ink-muted">Pakan dalam sak. Stok pakan = pakan masuk − pakan terpakai, kumulatif; tanda ↑ menunjukkan pakan masuk pada hari itu.</p>
+            <p class="text-xs text-ink-muted">Pakan dalam sak. Stok pakan = pakan masuk - pakan terpakai, kumulatif; tanda + menunjukkan pakan masuk pada hari itu.</p>
         @endif
     </x-page>
 </x-app-layout>

@@ -60,7 +60,7 @@ class SiklusAlurController extends Controller
         Gate::authorize('update', $siklus);
 
         if ($siklus->status !== Siklus::STATUS_REKONSILIASI) {
-            return back()->withErrors(['siklus' => 'Periode hanya bisa ditutup setelah RHPP diinput. Tanpa RHPP, pakai “Tutup tanpa RHPP”.']);
+            return back()->withErrors(['siklus' => 'Periode hanya bisa ditutup setelah RHPP diinput. Tanpa RHPP, pakai "Tutup tanpa RHPP".']);
         }
 
         $data = $this->dataPenutupan($request, $siklus);

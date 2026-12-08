@@ -26,7 +26,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('siklus_id')->constrained('siklus')->cascadeOnDelete();
             $table->date('tanggal');
-            // obat | vaksin | kimia — daftar nilai di App\Models\PemberianOvk, bukan enum.
+            // obat | vaksin | kimia, daftar nilai di App\Models\PemberianOvk, bukan enum.
             $table->string('jenis', 20);
             $table->string('nama_produk');
             $table->string('dosis')->nullable();

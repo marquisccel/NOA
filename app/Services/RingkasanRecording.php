@@ -156,7 +156,7 @@ class RingkasanRecording
 
         return [
             'status' => $suhu < $min ? 'di bawah target' : ($suhu > $maks ? 'di atas target' : 'sesuai target'),
-            'target' => rtrim(rtrim(number_format($min, 1, ',', ''), '0'), ',').'–'.rtrim(rtrim(number_format($maks, 1, ',', ''), '0'), ','),
+            'target' => rtrim(rtrim(number_format($min, 1, ',', ''), '0'), ',').'-'.rtrim(rtrim(number_format($maks, 1, ',', ''), '0'), ','),
         ];
     }
 }

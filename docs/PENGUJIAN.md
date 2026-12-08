@@ -1,6 +1,6 @@
 # Pengujian
 
-**451 tes otomatis** (PHPUnit) dijalankan terhadap PostgreSQL sungguhan (bukan SQLite), jadi batasan `CHECK`, indeks unik parsial, dan kolom turunan ikut teruji.
+**478 tes otomatis** (PHPUnit) dijalankan terhadap PostgreSQL sungguhan (bukan SQLite), jadi batasan `CHECK`, indeks unik parsial, dan kolom turunan ikut teruji.
 
 ```bash
 php artisan test              # seluruh tes
@@ -15,15 +15,19 @@ Pipeline **GitHub Actions** (`.github/workflows/tests.yml`) menjalankan migrasi,
 |---|---|---|
 | **Unit (rumus)** | `PerformanceCalculator` dengan contoh dari PRD | FCR 1,652; IP; deplesi; umur panen berbobot |
 | **Basis data** | Aturan yang dijaga PostgreSQL | satu periode terbuka per kandang, status di luar 7 ditolak, satu catatan per hari |
-| **Fitur (alur)** | Alur lengkap lewat HTTP | wizard periode → catat → panen → RHPP → tutup |
+| **Fitur (alur)** | Alur lengkap lewat HTTP | wizard periode -> catat -> panen -> RHPP -> tutup |
 | **Otorisasi** | Setiap halaman sensitif untuk peran yang salah | ABK dan peternak lain mendapat 403; tamu diarahkan ke login |
 | **Tampilan** | Teks, tautan, dan struktur kunci di HTML | tab periode, banner demo, toast, tur, grafik hanya di halaman yang butuh |
-| **Data simulasi** | Seeder konsisten dan aman diulang | semua status terwakili, satu recording per hari, panen ≤ populasi |
+| **Data simulasi** | Seeder konsisten dan aman diulang | semua status terwakili, satu recording per hari, panen <= populasi |
 
 ## Rincian per berkas
 
 | Berkas | Jumlah tes | Fokus |
 |---|---|---|
+| `SapuBersihTest` | 5 | Menelusuri semua rute sebagai peternak, ABK, peternak lain, dan tamu; kiriman kosong tidak pernah 5xx; tidak ada kebocoran data |
+| `KeamananProduksiTest` | 12 | Header keamanan, batas laju, kunci akun demo, injeksi CSV, tautan basi 404, indeks unik jadi pesan ramah |
+| `SkalabilitasTest` | 1 | Jumlah query Performa, Dashboard, dan Kandang tetap untuk akun besar (tanpa N+1) |
+| `KandangLinkGmapsTest` | 9 | Link Google Maps: validasi domain, penyelesaian link pendek, batas lompatan |
 | `UiFase2Test` | 41 | Dashboard, kandang, ABK per periode, pengaturan |
 | `UiFase3Test` | 40 | 7 status, wizard periode, ringkasan, pengaturan periode |
 | `UiFondasiTest` | 34 | Token desain, komponen, shell, autentikasi |

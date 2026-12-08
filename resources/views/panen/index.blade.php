@@ -35,7 +35,7 @@
             </x-empty-state>
             <x-alert variant="info">
                 <p class="font-semibold">FCR final &amp; IP muncul setelah panen pertama</p>
-                <p>Sebelum ada panen, Ringkasan hanya menampilkan FCR berjalan (estimasi dari sampling bobot). IP tampil “–”.</p>
+                <p>Sebelum ada panen, Ringkasan hanya menampilkan FCR berjalan (estimasi dari sampling bobot). IP tampil "-".</p>
             </x-alert>
         @else
             <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -81,7 +81,7 @@
                                 <td class="text-right">{{ F::angka($t->jumlah_ekor, 0) }} ekor</td>
                                 <td class="text-right">{{ $kg($t->tonase_kg) }}</td>
                                 <td class="text-right">{{ F::angka((float) $t->tonase_kg / $t->jumlah_ekor, 3) }} kg</td>
-                                <td class="font-semibold">{{ filled($t->nomor_btpa) ? $t->nomor_btpa : '–' }}</td>
+                                <td class="font-semibold">{{ filled($t->nomor_btpa) ? $t->nomor_btpa : '-' }}</td>
                                 <td>
                                     @if ($t->foto_btpa)
                                         <a href="{{ route('panen.foto', $t) }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-brand hover:underline"><x-icon name="file-text" class="size-4" /> Lihat foto</a>
@@ -134,7 +134,7 @@
                     @if ($selisih !== 0)
                         <x-alert variant="warning">
                             <p class="font-semibold">{{ F::angka(abs($selisih), 0) }} ekor {{ $selisih > 0 ? 'belum tercatat' : 'melebihi populasi awal' }}</p>
-                            <p>Panen {{ F::angka($p['total_ekor'], 0) }} + deplesi {{ F::angka($p['deplesi'], 0) }} ≠ {{ F::angka($p['populasi'], 0) }}. Anda tetap bisa melanjutkan; selisih tetap ditampilkan.</p>
+                            <p>Panen {{ F::angka($p['total_ekor'], 0) }} + deplesi {{ F::angka($p['deplesi'], 0) }} tidak sama dengan {{ F::angka($p['populasi'], 0) }}. Anda tetap bisa melanjutkan; selisih tetap ditampilkan.</p>
                         </x-alert>
                     @endif
                     <x-field name="tanggal_panen" label="Tanggal panen terakhir *" type="date" :value="$tanggalTerakhir" max="{{ now()->toDateString() }}" required />

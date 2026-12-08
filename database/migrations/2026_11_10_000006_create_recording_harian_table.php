@@ -19,7 +19,7 @@ return new class extends Migration
             $table->decimal('pakan_sisa_sak', 8, 2)->nullable();
             $table->unsignedInteger('mati')->default(0);
             $table->unsignedInteger('afkir')->default(0);
-            // sebab afkir — daftar nilai di App\Models\RecordingHarian, bukan enum.
+            // sebab afkir, daftar nilai di App\Models\RecordingHarian, bukan enum.
             $table->string('sebab_afkir', 30)->nullable();
             // R3: deplesi harian = mati + afkir, satu sumber kebenaran.
             $table->unsignedInteger('deplesi_harian')->storedAs('mati + afkir');
