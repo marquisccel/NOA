@@ -103,7 +103,7 @@ Dasar hitungan: satu halaman memakan 40 sampai 200 ms CPU PHP (terukur), jadi sa
 
 1. **Foto**: pakai disk objek (`NOA_DISK_UNGGAH=s3` dengan `league/flysystem-aws-s3-v3`), perkecil gambar saat unggah, dan beri aturan retensi.
 2. **Sesi dan cache** di Redis (bukan `database`): tiap permintaan menulis sesi, di basis data itu menjadi beban tulis tetap.
-3. **PHP-FPM**: `pm.max_children` ≈ (RAM ÷ 60 MB). Tambah instance, bukan hanya worker.
+3. **PHP-FPM**: `pm.max_children` sekitar RAM dibagi 60 MB. Tambah instance, bukan hanya worker.
 4. **Koneksi**: pgBouncer (mode transaksi) di depan PostgreSQL bila total worker > 100.
 5. **Aset statis** (`/build`, font, gambar) lewat CDN; sudah bernama berhash dan bisa di-cache lama.
 
