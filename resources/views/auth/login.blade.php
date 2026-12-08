@@ -55,7 +55,7 @@
         </div>
     @endif
 
-    @if (Route::has('register'))
+    @if (Route::has('register') && config('noa.pendaftaran'))
         <p class="text-center text-[13px] text-ink-secondary">
             Peternak baru? <a href="{{ route('register') }}" class="font-semibold text-ink-brand hover:underline">Daftar akun</a>
         </p>

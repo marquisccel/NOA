@@ -89,7 +89,7 @@ class LaporanController extends Controller
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             foreach ($baris as $b) {
-                fputcsv($out, $b);
+                fputcsv($out, \App\Support\SanitasiCsv::baris($b));
             }
             fclose($out);
         }, $nama, ['Content-Type' => 'text/csv; charset=UTF-8']);

@@ -30,4 +30,15 @@ return [
     */
     'unggah' => (bool) env('NOA_UNGGAH', true),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Pendaftaran peternak baru
+    |--------------------------------------------------------------------------
+    |
+    | Bila dimatikan (NOA_PENDAFTARAN=false), halaman dan rute pendaftaran mengembalikan 404 dan tautan "Daftar akun"
+    | disembunyikan. Matikan sebelum surel sungguhan dan verifikasi email dikonfigurasi, atau bila akun hanya dibuat admin.
+    |
+    */
+    'pendaftaran' => (bool) env('NOA_PENDAFTARAN', true),
+
 ];

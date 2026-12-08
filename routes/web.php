@@ -22,13 +22,14 @@ use Illuminate\Support\Facades\Route;
 // Satu pintu masuk: tamu ke halaman masuk, pengguna yang sudah masuk ke dashboard.
 Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'login'));
 
-Route::post('demo/masuk/{peran}', [DemoController::class, 'masuk'])->middleware('guest')->name('demo.masuk');
-Route::post('demo/reset', [DemoController::class, 'reset'])->middleware('auth')->name('demo.reset');
+Route::post('demo/masuk/{peran}', [DemoController::class, 'masuk'])->middleware(['guest', 'throttle:20,1'])->name('demo.masuk');
+// Mengembalikan data demo memakan waktu beberapa detik, jadi dibatasi ketat.
+Route::post('demo/reset', [DemoController::class, 'reset'])->middleware(['auth', 'throttle:3,1'])->name('demo.reset');
 
 Route::get('/dashboard', DashboardController::class)->middleware(['auth', 'verified'])->name('dashboard');
 
 // Recording harian: peternak dan ABK miliknya (F8.2). Hak akses dijaga kebijakan, bukan middleware peran.
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'throttle:aplikasi'])->group(function () {
     Route::get('siklus/{siklus}/recording', [RecordingController::class, 'index'])->name('recording.index');
     Route::get('siklus/{siklus}/recording/massal', [RecordingController::class, 'massal'])->name('recording.massal');
     Route::post('siklus/{siklus}/recording/massal', [RecordingController::class, 'simpanMassal'])->name('recording.massal.simpan');
@@ -43,7 +44,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // Kontrak, biaya, panen, dan rekonsiliasi memuat angka komersial: hanya peternak (R13).
-Route::middleware(['auth', 'peternak'])->group(function () {
+Route::middleware(['auth', 'peternak', 'throttle:aplikasi'])->group(function () {
     Route::get('kandang/{kandang}/riwayat', [KandangController::class, 'riwayat'])->name('kandang.riwayat');
     Route::resource('kandang', KandangController::class)->parameters(['kandang' => 'kandang']);
     Route::resource('siklus', SiklusController::class)->parameters(['siklus' => 'siklus']);
@@ -114,17 +115,17 @@ Route::middleware(['auth', 'peternak'])->group(function () {
 
     Route::get('abk', [AbkController::class, 'index'])->name('abk.index');
     Route::get('abk/create', [AbkController::class, 'create'])->name('abk.create');
-    Route::post('abk', [AbkController::class, 'store'])->name('abk.store');
+    Route::post('abk', [AbkController::class, 'store'])->middleware('tolak.demo')->name('abk.store');
     Route::get('abk/{abk}/edit', [AbkController::class, 'edit'])->name('abk.edit');
-    Route::put('abk/{abk}', [AbkController::class, 'update'])->name('abk.update');
-    Route::post('abk/{abk}/reset-sandi', [AbkController::class, 'resetSandi'])->name('abk.reset');
-    Route::patch('abk/{abk}/status', [AbkController::class, 'status'])->name('abk.status');
+    Route::put('abk/{abk}', [AbkController::class, 'update'])->middleware('tolak.demo')->name('abk.update');
+    Route::post('abk/{abk}/reset-sandi', [AbkController::class, 'resetSandi'])->middleware('tolak.demo')->name('abk.reset');
+    Route::patch('abk/{abk}/status', [AbkController::class, 'status'])->middleware('tolak.demo')->name('abk.status');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'throttle:aplikasi'])->group(function () {
     Route::get('bantuan', fn () => view('bantuan.index', ['istilah' => config('istilah')]))->name('bantuan');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile', [ProfileController::class, 'update'])->middleware('tolak.demo')->name('profile.update');
 });
 
 require __DIR__.'/auth.php';
