@@ -9,7 +9,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * Ringkasan performa peternak untuk satu periode (bulan atau tahun), berdasarkan tanggal panen terakhir tiap siklus.
- * Hanya siklus yang sudah punya catatan panen ikut dihitung; periode tanpa panen menghasilkan nol siklus (tampil "–").
+ * Hanya siklus yang sudah punya catatan panen ikut dihitung; periode tanpa panen menghasilkan nol siklus (tampil "-").
  */
 class PerformaPeriode
 {
@@ -94,22 +94,36 @@ class PerformaPeriode
     {
         [$awal, $akhir] = $this->rentang($periode);
 
-        return Siklus::whereIn('kandang_id', Kandang::where('user_id', $user->id)->when($kandangId, fn ($q) => $q->whereKey($kandangId))->pluck('id'))
+        // Tanggal panen terakhir disaring di basis data (tidak lagi memuat semua siklus lalu menyaring di PHP).
+        return Siklus::whereIn('kandang_id', Kandang::where('user_id', $user->id)->when($kandangId, fn ($q) => $q->whereKey($kandangId))->select('id'))
             ->when($status, fn ($q) => $q->where('status', $status))
-            ->whereHas('panen')
+            ->whereRaw('(select max(p.tanggal) from panen p where p.siklus_id = siklus.id and p.deleted_at is null) between ? and ?', [$awal->toDateString(), $akhir->toDateString()])
             ->with(['kontrak', 'panen', 'kandang'])
-            ->get()
-            ->filter(fn (Siklus $s) => Carbon::parse($s->panen->max('tanggal'))->startOfDay()->betweenIncluded($awal, $akhir))
-            ->sortByDesc('tanggal_masuk')
-            ->values();
+            ->orderByDesc('tanggal_masuk')
+            ->get();
+    }
+
+    /**
+     * Performa dan biaya semua siklus sekaligus dengan jumlah query tetap.
+     *
+     * @param  \Illuminate\Support\Collection<int, Siklus>  $siklus
+     * @return array<int, array{p: array<string, mixed>, biaya: array<string, mixed>}> id siklus => hasil
+     */
+    public function analisis($siklus): array
+    {
+        $p = $this->performa->hitungBanyak($siklus);
+        $ovk = $this->laporan->ovkPerSiklus($siklus->modelKeys());
+
+        return $siklus->mapWithKeys(fn (Siklus $s) => [$s->id => ['p' => $p[$s->id], 'biaya' => $this->laporan->biaya($s, $p[$s->id], $ovk[$s->id] ?? 0.0)]])->all();
     }
 
     /**
      * @return array{periode: string, label: string, jumlah_siklus: int, total_ekor: int, total_tonase: float, deplesi_persen: float|null, fcr: float|null, ip: float|null, biaya_per_kg: float|null}
      */
-    public function hitung(User $user, string $periode, ?int $kandangId = null, ?string $status = null): array
+    public function hitung(User $user, string $periode, ?int $kandangId = null, ?string $status = null, $siklus = null, ?array $analisis = null): array
     {
-        $siklus = $this->siklusDipanen($user, $periode, $kandangId, $status);
+        $siklus ??= $this->siklusDipanen($user, $periode, $kandangId, $status);
+        $analisis ??= $this->analisis($siklus);
 
         $ekor = 0;
         $tonase = 0.0;
@@ -121,7 +135,7 @@ class PerformaPeriode
         $tonaseBiaya = 0.0;
 
         foreach ($siklus as $s) {
-            $p = $this->performa->hitung($s);
+            $p = $analisis[$s->id]['p'];
             $ekor += $p['total_ekor'];
             $tonase += $p['total_tonase'];
             $deplesi += $p['deplesi'];
@@ -131,7 +145,7 @@ class PerformaPeriode
                 $ipDaftar[] = $p['ip'];
             }
 
-            $biaya = $this->laporan->biaya($s, $p);
+            $biaya = $analisis[$s->id]['biaya'];
             if ($biaya['lengkap'] && $p['total_tonase'] > 0) {
                 $biayaLengkap += $biaya['total'];
                 $tonaseBiaya += $p['total_tonase'];

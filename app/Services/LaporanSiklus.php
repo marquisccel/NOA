@@ -21,14 +21,14 @@ class LaporanSiklus
      * @param  array<string, mixed>|null  $p  hasil RingkasanPerforma::hitung bila sudah ada
      * @return array<string, mixed>
      */
-    public function biaya(Siklus $siklus, ?array $p = null): array
+    public function biaya(Siklus $siklus, ?array $p = null, ?float $ovkTotal = null): array
     {
         $p ??= $this->performa->hitung($siklus);
         $kontrak = $siklus->kontrak;
 
         $doc = $kontrak?->harga_doc !== null ? (float) $kontrak->harga_doc * $siklus->populasi : null;
         $pakan = $kontrak?->harga_pakan_sak !== null ? (float) $kontrak->harga_pakan_sak * $p['pakan_masuk_sak'] : null;
-        $ovk = (float) $siklus->pemberianOvk()->sum('biaya');
+        $ovk = $ovkTotal ?? (float) $siklus->pemberianOvk()->sum('biaya');
 
         $lengkap = $doc !== null && $pakan !== null;
         $total = ($doc ?? 0) + ($pakan ?? 0) + $ovk;
@@ -46,6 +46,22 @@ class LaporanSiklus
             // Margin kasar sebelum bonus dan biaya operasional lain (listrik, tenaga kerja, sekam).
             'margin_kasar' => $lengkap && $p['jumlah_tahap'] > 0 ? $p['pendapatan'] - $total : null,
         ];
+    }
+
+    /**
+     * Total biaya OVK per siklus dalam satu query.
+     *
+     * @param  list<int>  $siklusIds
+     * @return array<int, float>
+     */
+    public function ovkPerSiklus(array $siklusIds): array
+    {
+        if ($siklusIds === []) {
+            return [];
+        }
+
+        return \App\Models\PemberianOvk::whereIn('siklus_id', $siklusIds)->selectRaw('siklus_id, sum(biaya) as total')->groupBy('siklus_id')
+            ->toBase()->pluck('total', 'siklus_id')->map(fn ($n) => (float) $n)->all();
     }
 
     /**

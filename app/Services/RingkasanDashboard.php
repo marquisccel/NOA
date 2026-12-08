@@ -134,8 +134,11 @@ class RingkasanDashboard
         $ringkasan = app(RingkasanSiklus::class);
 
         $semua = collect();
-        $this->terbuka($user)->filter(fn (Siklus $s) => $s->status === Siklus::STATUS_BERJALAN)
-            ->each(function (Siklus $s) use ($ringkasan, $nomor, $semua) {
+        $berjalan = $this->terbuka($user)->filter(fn (Siklus $s) => $s->status === Siklus::STATUS_BERJALAN)->values();
+        // Satu kali muat untuk semua periode berjalan; jumlah query tidak bertambah menurut jumlah kandang.
+        (new \Illuminate\Database\Eloquent\Collection($berjalan->all()))->load(['recordings', 'standarHarian', 'samplings']);
+
+        $berjalan->each(function (Siklus $s) use ($ringkasan, $nomor, $semua) {
                 foreach ($ringkasan->hitung($s)['perhatian'] as $h) {
                     $mendesak = str_contains($h['judul'], 'belum diisi') || str_starts_with($h['judul'], 'Stok pakan');
                     $semua->push($h + ['siklus' => $s->kandang->nama_farm.' · Periode '.($nomor[$s->id] ?? 1), 'tingkat' => $mendesak ? 'penting' : 'info']);

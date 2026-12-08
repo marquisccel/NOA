@@ -24,14 +24,15 @@ class RingkasanSiklus
     /** @return array<string, mixed> */
     public function hitung(Siklus $siklus): array
     {
-        $standar = $siklus->standarHarian()->get();
+        // Relasi yang sudah dimuat sekaligus (dashboard untuk banyak siklus) dipakai ulang; selain itu dimuat di sini.
+        $standar = $siklus->relationLoaded('standarHarian') ? $siklus->standarHarian : $siklus->standarHarian()->get();
         $stdPerHari = $standar->keyBy('hari_ke');
 
-        $samplings = $siklus->samplings()->get();
+        $samplings = $siklus->relationLoaded('samplings') ? $siklus->samplings : $siklus->samplings()->get();
 
         $baris = $this->recording->baris(
             $siklus,
-            $siklus->recordings()->orderBy('hari_ke')->get(),
+            $siklus->relationLoaded('recordings') ? $siklus->recordings->sortBy('hari_ke')->values() : $siklus->recordings()->orderBy('hari_ke')->get(),
             $standar,
             collect(),
             $samplings,
@@ -150,11 +151,11 @@ class RingkasanSiklus
         }
 
         if (! $standarAda) {
-            $daftar[] = ['judul' => 'Standar harian belum diunggah', 'teks' => 'Kolom standar tampil “–”', 'tautan' => route('siklus.standar', $siklus), 'label' => 'Unggah standar'];
+            $daftar[] = ['judul' => 'Standar harian belum diunggah', 'teks' => 'Kolom standar tampil "-"', 'tautan' => route('siklus.standar', $siklus), 'label' => 'Unggah standar'];
         }
 
         if ($totalMasuk <= 0) {
-            $daftar[] = ['judul' => 'Pakan masuk belum dicatat', 'teks' => 'Stok pakan dihitung dari pakan masuk − terpakai', 'tautan' => route('recording.create', $siklus), 'label' => 'Catat pakan masuk'];
+            $daftar[] = ['judul' => 'Pakan masuk belum dicatat', 'teks' => 'Stok pakan dihitung dari pakan masuk - terpakai', 'tautan' => route('recording.create', $siklus), 'label' => 'Catat pakan masuk'];
         } elseif ($baris) {
             $akhir = end($baris);
             $tigaTerakhir = array_slice($baris, -3);

@@ -28,7 +28,7 @@ class RingkasanSampling
      */
     public function baris(Siklus $siklus, Collection $samplings, Collection $standar): array
     {
-        $deplesi = $siklus->recordings()->pluck('deplesi_harian', 'hari_ke');
+        $deplesi = $siklus->relationLoaded('recordings') ? $siklus->recordings->pluck('deplesi_harian', 'hari_ke') : $siklus->recordings()->pluck('deplesi_harian', 'hari_ke');
         $standarPerHari = $standar->keyBy('hari_ke');
 
         $hasil = [];

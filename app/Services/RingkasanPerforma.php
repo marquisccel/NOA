@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\RecordingHarian;
 use App\Models\Siklus;
+use Illuminate\Support\Collection;
 
 /**
  * Performa satu siklus versi peternak: deplesi, FCR, ABW, umur panen berbobot, IP, dan selisih populasi.
@@ -13,12 +15,48 @@ class RingkasanPerforma
     public function __construct(private PerformanceCalculator $calc) {}
 
     /**
+     * Jumlah mati, afkir, dan pakan per siklus dalam satu query (untuk banyak siklus sekaligus).
+     *
+     * @param  iterable<Siklus>  $siklus
+     * @return array<int, object>
+     */
+    public function agregatRecording(iterable $siklus): array
+    {
+        $ids = collect($siklus)->pluck('id')->all();
+
+        if ($ids === []) {
+            return [];
+        }
+
+        return RecordingHarian::whereIn('siklus_id', $ids)
+            ->selectRaw('siklus_id, sum(mati) as mati, sum(afkir) as afkir, sum(pakan_pakai_sak) as pakan_pakai_sak, sum(pakan_masuk_sak) as pakan_masuk_sak')
+            ->groupBy('siklus_id')
+            ->toBase()->get()->keyBy('siklus_id')->all();
+    }
+
+    /**
+     * Hitung banyak siklus dengan jumlah query tetap (tidak bertambah menurut jumlah siklus): panen dan kontrak dimuat
+     * sekaligus, dan jumlah recording diagregasi dalam satu query.
+     *
+     * @param  Collection<int, Siklus>  $siklus
+     * @return array<int, array<string, mixed>> id siklus => hasil hitung()
+     */
+    public function hitungBanyak(Collection $siklus): array
+    {
+        $siklus->loadMissing(['panen', 'kontrak']);
+        $agregat = $this->agregatRecording($siklus);
+
+        return $siklus->mapWithKeys(fn (Siklus $s) => [$s->id => $this->hitung($s, $agregat[$s->id] ?? (object) [])])->all();
+    }
+
+    /**
+     * @param  object|null  $agregat  jumlah recording yang sudah dihitung (lihat agregatRecording); kosong berarti dihitung di sini
      * @return array<string, mixed>
      */
-    public function hitung(Siklus $siklus): array
+    public function hitung(Siklus $siklus, ?object $agregat = null): array
     {
         // Satu query agregat (sebelumnya empat SUM terpisah); nilai yang dihasilkan sama.
-        $jumlah = $siklus->recordings()
+        $jumlah = $agregat ?? $siklus->recordings()
             ->selectRaw('sum(mati) as mati, sum(afkir) as afkir, sum(pakan_pakai_sak) as pakan_pakai_sak, sum(pakan_masuk_sak) as pakan_masuk_sak')
             ->toBase()->first();
         $mati = (int) ($jumlah->mati ?? 0);
@@ -26,7 +64,9 @@ class RingkasanPerforma
         $pakanTerpakaiSak = (float) ($jumlah->pakan_pakai_sak ?? 0);
         $pakanMasukSak = (float) ($jumlah->pakan_masuk_sak ?? 0);
 
-        $panen = $siklus->panen()->orderBy('tanggal')->orderBy('id')->get();
+        $panen = $siklus->relationLoaded('panen')
+            ? $siklus->panen->sortBy(fn ($p) => [$p->tanggal->timestamp, $p->id])->values()
+            : $siklus->panen()->orderBy('tanggal')->orderBy('id')->get();
         $totalEkor = (int) $panen->sum('jumlah_ekor');
         $totalTonase = (float) $panen->sum('tonase_kg');
 

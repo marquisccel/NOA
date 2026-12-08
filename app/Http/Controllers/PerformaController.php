@@ -26,8 +26,9 @@ class PerformaController extends Controller
         $status = in_array($request->query('status'), Siklus::STATUSES, true) ? $request->query('status') : null;
 
         $daftar = $periodeSvc->siklusDipanen($user, $periode, $kandangId, $status);
+        $analisis = $periodeSvc->analisis($daftar);
         $nomor = Siklus::nomorMap($kandang->modelKeys());
-        $baris = $daftar->map(fn (Siklus $s) => ['siklus' => $s, 'nomor' => $nomor[$s->id] ?? 1, 'p' => $performa->hitung($s)]);
+        $baris = $daftar->map(fn (Siklus $s) => ['siklus' => $s, 'nomor' => $nomor[$s->id] ?? 1, 'p' => $analisis[$s->id]['p']]);
 
         // Grafik per kandang: kandang terpilih, atau kandang dengan siklus berpanen terbanyak pada periode ini.
         $grafikKandang = $kandangId
@@ -38,7 +39,7 @@ class PerformaController extends Controller
         $sebelumnya = $periodeSvc->sebelumnya($periode);
 
         return view('performa.index', [
-            'performa' => $periodeSvc->hitung($user, $periode, $kandangId, $status),
+            'performa' => $periodeSvc->hitung($user, $periode, $kandangId, $status, $daftar, $analisis),
             'performaSebelumnya' => $sebelumnya ? $periodeSvc->hitung($user, $sebelumnya, $kandangId, $status) : null,
             'pilihanPeriode' => $periodeSvc->pilihan($user),
             'kandang' => $kandang,
